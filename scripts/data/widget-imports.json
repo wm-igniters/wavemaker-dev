@@ -1,0 +1,2120 @@
+{
+ "runtime": "11.16.2-rc.271",
+ "widgetRoots": [
+  {
+   "tag": "wm-accordion",
+   "element": "div",
+   "attrs": [
+    "wmAccordion"
+   ],
+   "imports": [
+    {
+     "name": "AccordionDirective",
+     "from": "@wm/components/containers/accordion",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-accordionpane",
+   "element": "div",
+   "attrs": [
+    "wmAccordionPane",
+    "partialContainer"
+   ],
+   "imports": [
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "AccordionPaneComponent",
+     "from": "@wm/components/containers/accordion",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-anchor",
+   "element": "a",
+   "attrs": [
+    "wmAnchor"
+   ],
+   "imports": [
+    {
+     "name": "AnchorComponent",
+     "from": "@wm/components/basic/anchor",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-alertdialog",
+   "element": "div",
+   "attrs": [
+    "wmAlertDialog"
+   ],
+   "imports": [
+    {
+     "name": "AlertDialogComponent",
+     "from": "@wm/components/dialogs/alert-dialog",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-audio",
+   "element": "div",
+   "attrs": [
+    "wmAudio"
+   ],
+   "imports": [
+    {
+     "name": "AudioComponent",
+     "from": "@wm/components/basic/audio",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-button",
+   "element": "button",
+   "attrs": [
+    "wmButton"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "ButtonComponent",
+     "from": "@wm/components/input/button",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-buttongroup",
+   "element": "div",
+   "attrs": [
+    "wmButtonGroup"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "ButtonGroupDirective",
+     "from": "@wm/components/input/button-group",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-breadcrumb",
+   "element": "ol",
+   "attrs": [
+    "wmBreadcrumb"
+   ],
+   "imports": [
+    {
+     "name": "BsDropdownModule",
+     "from": "ngx-bootstrap/dropdown",
+     "as": "ngxBsDropdownModule"
+    },
+    {
+     "name": "MenuDropdownComponent",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "NavigationControlDirective",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "NavComponent",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "NavItemDirective",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "MenuComponent",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "BreadcrumbComponent",
+     "from": "@wm/components/navigation/breadcrumb",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-calendar",
+   "element": "div",
+   "attrs": [
+    "wmCalendar"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "BsDatepickerModule",
+     "from": "ngx-bootstrap/datepicker",
+     "as": "ngx_BsDatepickerModule"
+    },
+    {
+     "name": "CalendarComponent",
+     "from": "@wm/components/input/calendar",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-card",
+   "element": "div",
+   "attrs": [
+    "wmCard"
+   ],
+   "imports": [
+    {
+     "name": "BsDropdownModule",
+     "from": "ngx-bootstrap/dropdown",
+     "as": "ngxBsDropdownModule"
+    },
+    {
+     "name": "MenuDropdownComponent",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "NavigationControlDirective",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "NavComponent",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "NavItemDirective",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "MenuComponent",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "CardActionsDirective",
+     "from": "@wm/components/data/card",
+     "as": null
+    },
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "CardContentComponent",
+     "from": "@wm/components/data/card",
+     "as": null
+    },
+    {
+     "name": "CardFooterDirective",
+     "from": "@wm/components/data/card",
+     "as": null
+    },
+    {
+     "name": "CardComponent",
+     "from": "@wm/components/data/card",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-card-actions",
+   "element": "div",
+   "attrs": [
+    "wmCardActions"
+   ],
+   "imports": [
+    {
+     "name": "CardActionsDirective",
+     "from": "@wm/components/data/card",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-card-content",
+   "element": "div",
+   "attrs": [
+    "wmCardContent",
+    "partialContainer"
+   ],
+   "imports": [
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "CardContentComponent",
+     "from": "@wm/components/data/card",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-card-footer",
+   "element": "div",
+   "attrs": [
+    "wmCardFooter"
+   ],
+   "imports": [
+    {
+     "name": "CardFooterDirective",
+     "from": "@wm/components/data/card",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-carousel",
+   "element": "div",
+   "attrs": [],
+   "imports": [
+    {
+     "name": "CarouselModule",
+     "from": "ngx-bootstrap/carousel",
+     "as": "ngxCarouselModule"
+    },
+    {
+     "name": "CarouselTemplateDirective",
+     "from": "@wm/components/advanced/carousel",
+     "as": null
+    },
+    {
+     "name": "CarouselDirective",
+     "from": "@wm/components/advanced/carousel",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-carousel-content",
+   "element": "slide",
+   "attrs": [
+    "wmCarouselTemplate"
+   ],
+   "imports": [
+    {
+     "name": "CarouselModule",
+     "from": "ngx-bootstrap/carousel",
+     "as": "ngxCarouselModule"
+    },
+    {
+     "name": "CarouselTemplateDirective",
+     "from": "@wm/components/advanced/carousel",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-chart",
+   "element": "div",
+   "attrs": [
+    "wmChart"
+   ],
+   "imports": [
+    {
+     "name": "ChartComponent",
+     "from": "@wm/components/chart",
+     "as": null
+    },
+    {
+     "name": "RedrawableDirective",
+     "from": "@wm/components/base",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-checkbox",
+   "element": "div",
+   "attrs": [
+    "wmCheckbox"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "CheckboxComponent",
+     "from": "@wm/components/input/checkbox",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-checkboxset",
+   "element": "ul",
+   "attrs": [
+    "wmCheckboxset"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "CheckboxsetComponent",
+     "from": "@wm/components/input/checkboxset",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-chips",
+   "element": "ul",
+   "attrs": [
+    "wmChips"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "TypeaheadModule",
+     "from": "ngx-bootstrap/typeahead",
+     "as": "ngxTypeaheadModule"
+    },
+    {
+     "name": "ScrollableDirective",
+     "from": "@wm/components/basic/search",
+     "as": null
+    },
+    {
+     "name": "SearchComponent",
+     "from": "@wm/components/basic/search",
+     "as": null
+    },
+    {
+     "name": "ChipsComponent",
+     "from": "@wm/components/input/chips",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-colorpicker",
+   "element": "div",
+   "attrs": [
+    "wmColorPicker"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "ColorPickerDirective",
+     "from": "ngx-color-picker",
+     "as": "ngx_ColorPickerDirective"
+    },
+    {
+     "name": "ColorPickerComponent",
+     "from": "@wm/components/input/color-picker",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-confirmdialog",
+   "element": "div",
+   "attrs": [
+    "wmConfirmDialog"
+   ],
+   "imports": [
+    {
+     "name": "ConfirmDialogComponent",
+     "from": "@wm/components/dialogs/confirm-dialog",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-container",
+   "element": "div",
+   "attrs": [
+    "wmContainer",
+    "partialContainer"
+   ],
+   "imports": [
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "ContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-param",
+   "element": "div",
+   "attrs": [
+    "wmParam"
+   ],
+   "imports": [
+    {
+     "name": "PartialParamDirective",
+     "from": "@wm/components/base",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-content",
+   "element": "main",
+   "attrs": [
+    "wmContent"
+   ],
+   "imports": [
+    {
+     "name": "ContentComponent",
+     "from": "@wm/components/page",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-currency",
+   "element": "div",
+   "attrs": [
+    "wmCurrency"
+   ],
+   "imports": [
+    {
+     "name": "CurrencyComponent",
+     "from": "@wm/components/input/currency",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-date",
+   "element": "div",
+   "attrs": [
+    "wmDate"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "BsDatepickerModule",
+     "from": "ngx-bootstrap/datepicker",
+     "as": "ngx_BsDatepickerModule"
+    },
+    {
+     "name": "BsDropdownModule",
+     "from": "ngx-bootstrap/dropdown",
+     "as": "ngxBsDropdownModule"
+    },
+    {
+     "name": "DateComponent",
+     "from": "@wm/components/input/epoch/date",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-datetime",
+   "element": "div",
+   "attrs": [
+    "wmDateTime"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "BsDatepickerModule",
+     "from": "ngx-bootstrap/datepicker",
+     "as": "ngx_BsDatepickerModule"
+    },
+    {
+     "name": "TimepickerModule",
+     "from": "ngx-bootstrap/timepicker",
+     "as": "ngx_TimepickerModule"
+    },
+    {
+     "name": "BsDropdownModule",
+     "from": "ngx-bootstrap/dropdown",
+     "as": "ngxBsDropdownModule"
+    },
+    {
+     "name": "DatetimeComponent",
+     "from": "@wm/components/input/epoch/date-time",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-dialog",
+   "element": "div",
+   "attrs": [
+    "wmDialog"
+   ],
+   "imports": [
+    {
+     "name": "DialogComponent",
+     "from": "@wm/components/dialogs/design-dialog",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-dialogactions",
+   "element": "ng-template",
+   "attrs": [],
+   "imports": [
+    {
+     "name": "DialogFooterDirective",
+     "from": "@wm/components/dialogs",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-footer",
+   "element": "footer",
+   "attrs": [
+    "wmFooter",
+    "partialContainer"
+   ],
+   "imports": [
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "FooterDirective",
+     "from": "@wm/components/page/footer",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-form",
+   "element": "form",
+   "attrs": [
+    "wmForm"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "ReactiveFormsModule",
+     "from": "@angular/forms",
+     "as": "ngReactiveFormsModule"
+    },
+    {
+     "name": "FormActionDirective",
+     "from": "@wm/components/data/form",
+     "as": null
+    },
+    {
+     "name": "FormWidgetDirective",
+     "from": "@wm/components/data/form",
+     "as": null
+    },
+    {
+     "name": "FormFieldDirective",
+     "from": "@wm/components/data/form",
+     "as": null
+    },
+    {
+     "name": "LiveActionsDirective",
+     "from": "@wm/components/data/form",
+     "as": null
+    },
+    {
+     "name": "DependsonDirective",
+     "from": "@wm/components/data/form",
+     "as": null
+    },
+    {
+     "name": "LiveFilterDirective",
+     "from": "@wm/components/data/form",
+     "as": null
+    },
+    {
+     "name": "LiveFormDirective",
+     "from": "@wm/components/data/form",
+     "as": null
+    },
+    {
+     "name": "CaptionPositionDirective",
+     "from": "@wm/components/input/caption-position",
+     "as": null
+    },
+    {
+     "name": "FormComponent",
+     "from": "@wm/components/data/form",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-form-action",
+   "element": "div",
+   "attrs": [
+    "wmFormAction"
+   ],
+   "imports": [
+    {
+     "name": "FormActionDirective",
+     "from": "@wm/components/data/form",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-form-field",
+   "element": "div",
+   "attrs": [
+    "wmFormField",
+    "wmCaptionPosition"
+   ],
+   "imports": [
+    {
+     "name": "FormFieldDirective",
+     "from": "@wm/components/data/form",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-filter-field",
+   "element": "div",
+   "attrs": [
+    "wmFormField",
+    "wmCaptionPosition"
+   ],
+   "imports": [
+    {
+     "name": "LiveFilterDirective",
+     "from": "@wm/components/data/form",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-fileupload",
+   "element": "div",
+   "attrs": [
+    "wmFileUpload"
+   ],
+   "imports": [
+    {
+     "name": "FileUploadComponent",
+     "from": "@wm/components/input/file-upload",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-gridrow",
+   "element": "div",
+   "attrs": [
+    "wmLayoutGridRow"
+   ],
+   "imports": [
+    {
+     "name": "LayoutGridRowDirective",
+     "from": "@wm/components/containers/layout-grid",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-gridcolumn",
+   "element": "div",
+   "attrs": [
+    "wmLayoutGridColumn"
+   ],
+   "imports": [
+    {
+     "name": "LayoutGridColumnDirective",
+     "from": "@wm/components/containers/layout-grid",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-header",
+   "element": "header",
+   "attrs": [
+    "wmHeader",
+    "partialContainer"
+   ],
+   "imports": [
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "HeaderComponent",
+     "from": "@wm/components/page/header",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-html",
+   "element": "div",
+   "attrs": [
+    "wmHtml"
+   ],
+   "imports": [
+    {
+     "name": "HtmlDirective",
+     "from": "@wm/components/basic/html",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-icon",
+   "element": "span",
+   "attrs": [
+    "wmIcon"
+   ],
+   "imports": [
+    {
+     "name": "IconComponent",
+     "from": "@wm/components/basic/icon",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-iframe",
+   "element": "div",
+   "attrs": [
+    "wmIframe"
+   ],
+   "imports": [
+    {
+     "name": "IframeComponent",
+     "from": "@wm/components/basic/iframe",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-iframedialog",
+   "element": "div",
+   "attrs": [
+    "wmIframeDialog"
+   ],
+   "imports": [
+    {
+     "name": "IframeDialogComponent",
+     "from": "@wm/components/dialogs/iframe-dialog",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-label",
+   "element": "p",
+   "attrs": [
+    "wmLabel"
+   ],
+   "imports": [
+    {
+     "name": "LabelDirective",
+     "from": "@wm/components/basic/label",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-layout",
+   "element": "div",
+   "attrs": [
+    "wmLayout"
+   ],
+   "imports": [
+    {
+     "name": "LayoutDirective",
+     "from": "@wm/components/page",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-layoutgrid",
+   "element": "div",
+   "attrs": [
+    "wmLayoutGrid"
+   ],
+   "imports": [
+    {
+     "name": "LayoutGridRowDirective",
+     "from": "@wm/components/containers/layout-grid",
+     "as": null
+    },
+    {
+     "name": "LayoutGridColumnDirective",
+     "from": "@wm/components/containers/layout-grid",
+     "as": null
+    },
+    {
+     "name": "LayoutgridDirective",
+     "from": "@wm/components/containers/layout-grid",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-left-panel",
+   "element": "aside",
+   "attrs": [
+    "wmLeftPanel",
+    "partialContainer"
+   ],
+   "imports": [
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "LeftPanelDirective",
+     "from": "@wm/components/page/left-panel",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-linearlayout",
+   "element": "div",
+   "attrs": [
+    "wmLinearLayout"
+   ],
+   "imports": [
+    {
+     "name": "LinearLayoutItemDirective",
+     "from": "@wm/components/containers/linear-layout",
+     "as": null
+    },
+    {
+     "name": "LinearLayoutDirective",
+     "from": "@wm/components/containers/linear-layout",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-linearlayoutitem",
+   "element": "div",
+   "attrs": [
+    "wmLinearLayoutItem"
+   ],
+   "imports": [
+    {
+     "name": "LinearLayoutItemDirective",
+     "from": "@wm/components/containers/linear-layout",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-list",
+   "element": "div",
+   "attrs": [
+    "wmList",
+    "wmLiveActions"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "PaginationModule",
+     "from": "ngx-bootstrap/pagination",
+     "as": "ngxPaginationModule"
+    },
+    {
+     "name": "PaginationComponent",
+     "from": "@wm/components/data/pagination",
+     "as": null
+    },
+    {
+     "name": "ListItemDirective",
+     "from": "@wm/components/data/list",
+     "as": null
+    },
+    {
+     "name": "ListComponent",
+     "from": "@wm/components/data/list",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-livetable",
+   "element": "div",
+   "attrs": [
+    "wmLiveTable"
+   ],
+   "imports": [
+    {
+     "name": "LiveTableComponent",
+     "from": "@wm/components/data/live-table",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-login",
+   "element": "div",
+   "attrs": [
+    "wmLogin"
+   ],
+   "imports": [
+    {
+     "name": "LoginComponent",
+     "from": "@wm/components/advanced/login",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-custom",
+   "element": "wm-custom",
+   "attrs": [],
+   "imports": [
+    {
+     "name": "CustomWidgetContainerDirective",
+     "from": "@wm/components/advanced/custom",
+     "as": null
+    },
+    {
+     "name": "CustomWidgetDirective",
+     "from": "@wm/components/advanced/custom",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-custom-widget",
+   "element": "div",
+   "attrs": [
+    "wmWidgetContainer"
+   ],
+   "imports": [
+    {
+     "name": "CustomWidgetContainerDirective",
+     "from": "@wm/components/advanced/custom",
+     "as": null
+    },
+    {
+     "name": "CustomWidgetDirective",
+     "from": "@wm/components/advanced/custom",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-logindialog",
+   "element": "div",
+   "attrs": [
+    "wmDialog",
+    "wmLoginDialog"
+   ],
+   "imports": [
+    {
+     "name": "LoginDialogDirective",
+     "from": "@wm/components/dialogs/login-dialog",
+     "as": null
+    },
+    {
+     "name": "DialogComponent",
+     "from": "@wm/components/dialogs/design-dialog",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-marquee",
+   "element": "marquee",
+   "attrs": [
+    "wmMarquee"
+   ],
+   "imports": [
+    {
+     "name": "MarqueeDirective",
+     "from": "@wm/components/advanced/marquee",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-menu",
+   "element": "div",
+   "attrs": [
+    "wmMenu"
+   ],
+   "imports": [
+    {
+     "name": "BsDropdownModule",
+     "from": "ngx-bootstrap/dropdown",
+     "as": "ngxBsDropdownModule"
+    },
+    {
+     "name": "MenuDropdownComponent",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "NavigationControlDirective",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "NavComponent",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "NavItemDirective",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "MenuComponent",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-message",
+   "element": "p",
+   "attrs": [
+    "wmMessage"
+   ],
+   "imports": [
+    {
+     "name": "MessageComponent",
+     "from": "@wm/components/base",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-nav",
+   "element": "ul",
+   "attrs": [
+    "wmNav"
+   ],
+   "imports": [
+    {
+     "name": "NavComponent",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-navbar",
+   "element": "nav",
+   "attrs": [
+    "wmNavbar"
+   ],
+   "imports": [
+    {
+     "name": "NavbarComponent",
+     "from": "@wm/components/navigation/navbar",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-nav-item",
+   "element": "li",
+   "attrs": [
+    "wmNavItem"
+   ],
+   "imports": [
+    {
+     "name": "NavItemDirective",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-number",
+   "element": "div",
+   "attrs": [
+    "wmNumber"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "NumberComponent",
+     "from": "@wm/components/input/number",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-partial",
+   "element": "section",
+   "attrs": [
+    "wmPartial"
+   ],
+   "imports": [
+    {
+     "name": "PartialDirective",
+     "from": "@wm/components/base",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-page",
+   "element": "div",
+   "attrs": [
+    "wmPage"
+   ],
+   "imports": [
+    {
+     "name": "PageDirective",
+     "from": "@wm/components/page",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-page-content",
+   "element": "div",
+   "attrs": [
+    "wmPageContent"
+   ],
+   "imports": [
+    {
+     "name": "PageContentComponent",
+     "from": "@wm/components/page",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-pagedialog",
+   "element": "div",
+   "attrs": [
+    "wmPartialDialog"
+   ],
+   "imports": [
+    {
+     "name": "PartialDialogComponent",
+     "from": "@wm/components/dialogs/partial-dialog",
+     "as": null
+    },
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "ContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-pagination",
+   "element": "nav",
+   "attrs": [
+    "wmPagination"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "PaginationModule",
+     "from": "ngx-bootstrap/pagination",
+     "as": "ngxPaginationModule"
+    },
+    {
+     "name": "PaginationComponent",
+     "from": "@wm/components/data/pagination",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-panel",
+   "element": "div",
+   "attrs": [
+    "wmPanel",
+    "partialContainer"
+   ],
+   "imports": [
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PanelComponent",
+     "from": "@wm/components/containers/panel",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-panel-footer",
+   "element": "div",
+   "attrs": [
+    "wmPanelFooter"
+   ],
+   "imports": [
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PanelComponent",
+     "from": "@wm/components/containers/panel",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-picture",
+   "element": "img",
+   "attrs": [
+    "wmPicture"
+   ],
+   "imports": [
+    {
+     "name": "PictureDirective",
+     "from": "@wm/components/basic/picture",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-popover",
+   "element": "wm-popover",
+   "attrs": [
+    "wmPopover"
+   ],
+   "imports": [
+    {
+     "name": "PopoverModule",
+     "from": "ngx-bootstrap/popover",
+     "as": "ngxPopoverModule"
+    },
+    {
+     "name": "PopoverComponent",
+     "from": "@wm/components/navigation/popover",
+     "as": null
+    },
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "ContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-progress-bar",
+   "element": "div",
+   "attrs": [
+    "wmProgressBar"
+   ],
+   "imports": [
+    {
+     "name": "ProgressBarComponent",
+     "from": "@wm/components/basic/progress/progress-bar",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-prefab",
+   "element": "section",
+   "attrs": [
+    "wmPrefab"
+   ],
+   "imports": [
+    {
+     "name": "PrefabDirective",
+     "from": "@wm/components/prefab",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-prefab-container",
+   "element": "div",
+   "attrs": [
+    "wmPrefabContainer"
+   ],
+   "imports": [
+    {
+     "name": "PrefabContainerDirective",
+     "from": "@wm/components/prefab",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-progress-circle",
+   "element": "div",
+   "attrs": [
+    "wmProgressCircle"
+   ],
+   "imports": [
+    {
+     "name": "ProgressCircleComponent",
+     "from": "@wm/components/basic/progress/progress-circle",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-radioset",
+   "element": "ul",
+   "attrs": [
+    "wmRadioset"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "RadiosetComponent",
+     "from": "@wm/components/input/radioset",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-rating",
+   "element": "div",
+   "attrs": [
+    "wmRating"
+   ],
+   "imports": [
+    {
+     "name": "RatingComponent",
+     "from": "@wm/components/input/rating",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-richtexteditor",
+   "element": "div",
+   "attrs": [
+    "wmRichTextEditor"
+   ],
+   "imports": [
+    {
+     "name": "RichTextEditorComponent",
+     "from": "@wm/components/basic/rich-text-editor",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-right-panel",
+   "element": "aside",
+   "attrs": [
+    "wmRightPanel",
+    "partialContainer"
+   ],
+   "imports": [
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "RightPanelDirective",
+     "from": "@wm/components/page/right-panel",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-select",
+   "element": "wm-select",
+   "attrs": [],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "SelectComponent",
+     "from": "@wm/components/input/select",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-search",
+   "element": "div",
+   "attrs": [
+    "wmSearch"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "TypeaheadModule",
+     "from": "ngx-bootstrap/typeahead",
+     "as": "ngxTypeaheadModule"
+    },
+    {
+     "name": "ScrollableDirective",
+     "from": "@wm/components/basic/search",
+     "as": null
+    },
+    {
+     "name": "SearchComponent",
+     "from": "@wm/components/basic/search",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-slider",
+   "element": "div",
+   "attrs": [
+    "wmSlider"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "SliderComponent",
+     "from": "@wm/components/input/slider",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-spinner",
+   "element": "div",
+   "attrs": [
+    "wmSpinner"
+   ],
+   "imports": [
+    {
+     "name": "SpinnerComponent",
+     "from": "@wm/components/basic/spinner",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-switch",
+   "element": "div",
+   "attrs": [
+    "wmSwitch"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "SwitchComponent",
+     "from": "@wm/components/input/switch",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-table",
+   "element": "div",
+   "attrs": [
+    "wmTable",
+    "wmTableFilterSort",
+    "wmTableCUD"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "ReactiveFormsModule",
+     "from": "@angular/forms",
+     "as": "ngReactiveFormsModule"
+    },
+    {
+     "name": "PaginationModule",
+     "from": "ngx-bootstrap/pagination",
+     "as": "ngxPaginationModule"
+    },
+    {
+     "name": "PaginationComponent",
+     "from": "@wm/components/data/pagination",
+     "as": null
+    },
+    {
+     "name": "BsDropdownModule",
+     "from": "ngx-bootstrap/dropdown",
+     "as": "ngxBsDropdownModule"
+    },
+    {
+     "name": "MenuDropdownComponent",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "NavigationControlDirective",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "NavComponent",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "NavItemDirective",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "MenuComponent",
+     "from": "@wm/components/navigation/menu",
+     "as": null
+    },
+    {
+     "name": "TooltipModule",
+     "from": "ngx-bootstrap/tooltip",
+     "as": "ngxTooltipModule"
+    },
+    {
+     "name": "ListItemDirective",
+     "from": "@wm/components/data/list",
+     "as": null
+    },
+    {
+     "name": "ListComponent",
+     "from": "@wm/components/data/list",
+     "as": null
+    },
+    {
+     "name": "TableActionDirective",
+     "from": "@wm/components/data/table",
+     "as": null
+    },
+    {
+     "name": "TableCUDDirective",
+     "from": "@wm/components/data/table",
+     "as": null
+    },
+    {
+     "name": "TableFilterSortDirective",
+     "from": "@wm/components/data/table",
+     "as": null
+    },
+    {
+     "name": "TableColumnDirective",
+     "from": "@wm/components/data/table",
+     "as": null
+    },
+    {
+     "name": "TableColumnGroupDirective",
+     "from": "@wm/components/data/table",
+     "as": null
+    },
+    {
+     "name": "TableRowDirective",
+     "from": "@wm/components/data/table",
+     "as": null
+    },
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "ContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "TableRowActionDirective",
+     "from": "@wm/components/data/table",
+     "as": null
+    },
+    {
+     "name": "ButtonComponent",
+     "from": "@wm/components/input/button",
+     "as": null
+    },
+    {
+     "name": "AnchorComponent",
+     "from": "@wm/components/basic/anchor",
+     "as": null
+    },
+    {
+     "name": "TableComponent",
+     "from": "@wm/components/data/table",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-tabs",
+   "element": "div",
+   "attrs": [
+    "wmTabs"
+   ],
+   "imports": [
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "TabPaneComponent",
+     "from": "@wm/components/containers/tabs",
+     "as": null
+    },
+    {
+     "name": "TabsComponent",
+     "from": "@wm/components/containers/tabs",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-tabpane",
+   "element": "div",
+   "attrs": [
+    "wmTabPane",
+    "partialContainer"
+   ],
+   "imports": [
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "TabPaneComponent",
+     "from": "@wm/components/containers/tabs",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-text",
+   "element": "wm-input",
+   "attrs": [],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "InputTextComponent",
+     "from": "@wm/components/input/text",
+     "as": null
+    },
+    {
+     "name": "InputCalendarComponent",
+     "from": "@wm/components/input/text",
+     "as": null
+    },
+    {
+     "name": "InputColorComponent",
+     "from": "@wm/components/input/text",
+     "as": null
+    },
+    {
+     "name": "InputEmailComponent",
+     "from": "@wm/components/input/text",
+     "as": null
+    },
+    {
+     "name": "InputNumberComponent",
+     "from": "@wm/components/input/text",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-textarea",
+   "element": "wm-textarea",
+   "attrs": [],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "TextareaComponent",
+     "from": "@wm/components/input/textarea",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-time",
+   "element": "div",
+   "attrs": [
+    "wmTime"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "BsDatepickerModule",
+     "from": "ngx-bootstrap/datepicker",
+     "as": "ngx_BsDatepickerModule"
+    },
+    {
+     "name": "TimepickerModule",
+     "from": "ngx-bootstrap/timepicker",
+     "as": "ngx_TimepickerModule"
+    },
+    {
+     "name": "BsDropdownModule",
+     "from": "ngx-bootstrap/dropdown",
+     "as": "ngxBsDropdownModule"
+    },
+    {
+     "name": "TimeComponent",
+     "from": "@wm/components/input/epoch/time",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-tile",
+   "element": "div",
+   "attrs": [
+    "wmTile"
+   ],
+   "imports": [
+    {
+     "name": "TileDirective",
+     "from": "@wm/components/containers/tile",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-top-nav",
+   "element": "section",
+   "attrs": [
+    "wmTopNav",
+    "partialContainer"
+   ],
+   "imports": [
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "TopNavDirective",
+     "from": "@wm/components/page/top-nav",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-tree",
+   "element": "ul",
+   "attrs": [
+    "wmTree"
+   ],
+   "imports": [
+    {
+     "name": "TreeComponent",
+     "from": "@wm/components/basic/tree",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-video",
+   "element": "div",
+   "attrs": [
+    "wmVideo"
+   ],
+   "imports": [
+    {
+     "name": "VideoComponent",
+     "from": "@wm/components/basic/video",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-wizard",
+   "element": "div",
+   "attrs": [
+    "wmWizard"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "WizardActionDirective",
+     "from": "@wm/components/containers/wizard",
+     "as": null
+    },
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "WizardStepComponent",
+     "from": "@wm/components/containers/wizard",
+     "as": null
+    },
+    {
+     "name": "WizardComponent",
+     "from": "@wm/components/containers/wizard",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-wizardstep",
+   "element": "form",
+   "attrs": [
+    "wmWizardStep",
+    "partialContainer"
+   ],
+   "imports": [
+    {
+     "name": "FormsModule",
+     "from": "@angular/forms",
+     "as": "ngFormsModule"
+    },
+    {
+     "name": "WizardActionDirective",
+     "from": "@wm/components/containers/wizard",
+     "as": null
+    },
+    {
+     "name": "PartialParamHandlerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "PartialContainerDirective",
+     "from": "@wm/components/base",
+     "as": null
+    },
+    {
+     "name": "WizardStepComponent",
+     "from": "@wm/components/containers/wizard",
+     "as": null
+    },
+    {
+     "name": "WizardComponent",
+     "from": "@wm/components/containers/wizard",
+     "as": null
+    }
+   ]
+  },
+  {
+   "tag": "wm-composite",
+   "element": "div",
+   "attrs": [
+    "wmComposite",
+    "wmCaptionPosition"
+   ],
+   "imports": [
+    {
+     "name": "CompositeDirective",
+     "from": "@wm/components/input/composite",
+     "as": null
+    },
+    {
+     "name": "CaptionPositionDirective",
+     "from": "@wm/components/input/caption-position",
+     "as": null
+    }
+   ]
+  }
+ ]
+}

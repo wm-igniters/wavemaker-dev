@@ -1,0 +1,35 @@
+--- src/app/app.routes.ts	2026-12-09 00:57:38.000000000 +0000
++++ src/app/app.routes.ts	2026-12-09 08:41:10.744726933 +0000
+@@ -267,6 +267,32 @@
+                             nextState
+                         )
+                 ]
++            },
++            {
++                path: "AccountActivity",
++                pathMatch: "full",
++                loadComponent: () =>
++                    import("./pages/AccountActivity/AccountActivity.component").then(
++                        m => m.AccountActivityComponent
++                    ),
++
++                data: {
++                    pageName: "AccountActivity"
++                },
++                canDeactivate: [
++                    (
++                        component: CanComponentDeactivate,
++                        currentRoute: ActivatedRouteSnapshot,
++                        currentState: RouterStateSnapshot,
++                        nextState: RouterStateSnapshot
++                    ) =>
++                        inject(CanDeactivateNgPageGuard).canDeactivate(
++                            component,
++                            currentRoute,
++                            currentState,
++                            nextState
++                        )
++                ]
+             }
+         ]
+     },

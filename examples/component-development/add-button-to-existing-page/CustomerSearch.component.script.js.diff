@@ -1,0 +1,20 @@
+--- src/app/pages/CustomerSearch/CustomerSearch.component.script.js	2026-12-09 00:57:38.000000000 +0000
++++ src/app/pages/CustomerSearch/CustomerSearch.component.script.js	2026-12-09 08:43:20.981171259 +0000
+@@ -201,4 +201,15 @@
+     //     Page.Variables.svGetAccountDetail.invoke();
+     // };
+ 
+-}
+\ No newline at end of file
++
++    /* Navigate to AccountActivity, passing the selected account as a page parameter (?accNumber=...) */
++    Page.activityBtnClick = function($event, widget) {
++        var selected = Page.Widgets.stvAccountDetailsTable1.selecteditem;
++        Page.Actions.goToPage_AccountActivity.invoke({
++            data: {
++                accNumber: selected ? selected.accountNumber : ''
++            }
++        });
++    };
++
++}

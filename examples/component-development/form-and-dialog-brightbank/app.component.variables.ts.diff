@@ -1,0 +1,22 @@
+--- src/app/app.component.variables.ts	2026-12-09 00:59:28.000000000 +0000
++++ src/app/app.component.variables.ts	2026-12-09 08:55:36.523295918 +0000
+@@ -1,4 +1,19 @@
+ export const variables = {
++  "goToPage_Feedback" : {
++    "_id" : "wm-goToPage_Feedback-wm.NavigationAction-1796806536519",
++    "name" : "goToPage_Feedback",
++    "owner" : "App",
++    "category" : "wm.NavigationAction",
++    "dataBinding" : [ {
++      "target" : "pageName",
++      "value" : "Feedback",
++      "type" : "string"
++    } ],
++    "operation" : "gotoPage",
++    "pageName" : "Feedback",
++    "dataSet" : [ ],
++    "pageTransitions" : "none"
++  },
+   "AddedConsumerInfo" : {
+     "_id" : "wm-AddedConsumerInfo-wm.Variable-1626074385857",
+     "name" : "AddedConsumerInfo",

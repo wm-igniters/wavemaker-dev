@@ -1,0 +1,87 @@
+<div wmPage scripts-to-load="node_modules-wavemaker-app-ng-runtime-scripts-datatable-datatable.js,node_modules-jquery-ui-ui-widgets-resizable.js" #wm_page1="wmPage" data-role="pageContainer" [attr.aria-label]="wm_page1.arialabel"  pagetitle="Account Activity" name="page1">
+    
+    <main wmContent data-role="page-content" role="main"  name="content1"><aside wmLeftPanel #wm_left_panel1="wmLeftPanel" partialContainer data-role="page-left-panel" [attr.aria-label]="wm_left_panel1.arialabel || 'Left navigation panel'" wmSmoothscroll="false"  columnwidth="2" content="leftnav" name="left_panel1"></aside>
+        <div wmPageContent  wmSmoothscroll="false"  columnwidth="10" name="page_content1"><ng-container >@if (compilePageContent) {
+            <div wmLayoutGrid  name="activityGrid">
+                <div wmLayoutGridRow  name="activityRow1">
+                    <div wmLayoutGridColumn  name="activityCol1" columnwidth="8">
+                        <h3 wmLabel #wm_label1="wmLabel"  name="activityTitle" type="h3" class="h3" caption.bind="&apos;Account activity for &apos; + (pageParams.accNumber || &apos;all accounts&apos;)"></h3>
+                        <p wmLabel #wm_label2="wmLabel"  name="countLabel" class="activity-count" caption.bind="Variables.stvActivity.dataSet.length + &apos; transactions&apos;" type="p"></p>
+                        <app-sparkline class="activity-sparkline" [values]="sparkValues()" (pick)="onSparkPick($event)"></app-sparkline>
+                    </div>
+                    <div wmLayoutGridColumn  name="activityCol2" columnwidth="4" horizontalalign="right">
+                        <button wmButton #wm_button1="wmButton" [attr.aria-label]="wm_button1.arialabel || (wm_button1.badgevalue ? wm_button1.caption + ' ' + wm_button1.badgevalue : wm_button1.caption) || null"  name="refreshBtn" caption="Refresh" class="btn-primary" iconclass="wi wi-refresh" click.event="refreshBtnClick($event, widget)"></button>
+                        <button wmButton #wm_button2="wmButton" [attr.aria-label]="wm_button2.arialabel || (wm_button2.badgevalue ? wm_button2.caption + ' ' + wm_button2.badgevalue : wm_button2.caption) || null"  name="backBtn" caption="Back to customers" class="btn-default" click.event="Actions.goToPage_CustomerSearch.invoke()"></button>
+                    </div>
+                </div>
+                <div wmLayoutGridRow  name="activityRow2">
+                    <div wmLayoutGridColumn  name="activityCol3" columnwidth="12">
+                        <wm-textarea  name="notesArea" placeholder="Notes" datavalue.bind="pageParams.accNumber" datavaluesource.bind  ngModel></wm-textarea>
+                    <div wmContainer partialContainer wmSmoothscroll="false"  name="summaryContainer" content="activitySummary"><div wmParam hidden  name="accNumber" value.bind="pageParams.accNumber" type="string"></div></div>
+                        <div wmTable="table_1" wmTableFilterSort wmTableCUD #table_1 data-identifier="table"  name="activityTable" dataset.bind="Variables.stvActivity.dataSet" navigation="Basic" pagesize="10" nodatamessage="No transactions found." rowselect.event="activityTableRowselect($event, widget, row)" datasource.bind="Variables.stvActivity" isdynamictable="false" isrowexpansionenabled="false" table_reference="table_1">
+                            <div wmTableColumn  binding="accountNumber" caption="Account" index="0" headerIndex="0"  [formGroup]="table_1.ngform" >
+                    
+                                <ng-template #inlineWidgetTmpl let-row="row" let-getControl="getControl" let-getValidationMessage="getValidationMessage" let-getPendingSpinnerStatus="getPendingSpinnerStatus">
+                            <div data-col-identifier="accountNumber" >
+                                 <wm-input #inlineWidget wmFormWidget key="accountNumber" data-field-name="accountNumber" formControlName="accountNumber"     type="text"  show.bind="true"></wm-input>
+                                 @if(getValidationMessage() && getControl() && getControl().invalid && getControl().touched){<span placement="top" container="body" tooltip="{{getValidationMessage()}}" class="app-label text-danger wi wi-error">
+                                                </span>}
+                                @if(getPendingSpinnerStatus()){
+                                    <div class="overlay"><span aria-hidden="true" class="form-field-spinner fa fa-circle-o-notch fa-spin form-control-feedback"></span></div>
+                                 }
+                                 @if(getValidationMessage()){<span class="sr-only" >{{getValidationMessage()}}</span>}
+                             </div>
+                        </ng-template>
+                    
+                                </div>
+                            <div wmTableColumn  binding="transactionType" caption="Type" index="1" headerIndex="1"  [formGroup]="table_1.ngform" >
+                    
+                                <ng-template #inlineWidgetTmpl let-row="row" let-getControl="getControl" let-getValidationMessage="getValidationMessage" let-getPendingSpinnerStatus="getPendingSpinnerStatus">
+                            <div data-col-identifier="transactionType" >
+                                 <wm-input #inlineWidget wmFormWidget key="transactionType" data-field-name="transactionType" formControlName="transactionType"     type="text"  show.bind="true"></wm-input>
+                                 @if(getValidationMessage() && getControl() && getControl().invalid && getControl().touched){<span placement="top" container="body" tooltip="{{getValidationMessage()}}" class="app-label text-danger wi wi-error">
+                                                </span>}
+                                @if(getPendingSpinnerStatus()){
+                                    <div class="overlay"><span aria-hidden="true" class="form-field-spinner fa fa-circle-o-notch fa-spin form-control-feedback"></span></div>
+                                 }
+                                 @if(getValidationMessage()){<span class="sr-only" >{{getValidationMessage()}}</span>}
+                             </div>
+                        </ng-template>
+                    
+                                </div>
+                            <div wmTableColumn  binding="amount" caption="Amount" type="number" index="2" headerIndex="2"  [formGroup]="table_1.ngform" >
+                    
+                                <ng-template #inlineWidgetTmpl let-row="row" let-getControl="getControl" let-getValidationMessage="getValidationMessage" let-getPendingSpinnerStatus="getPendingSpinnerStatus">
+                            <div data-col-identifier="amount" >
+                                 <div wmNumber #inlineWidget wmFormWidget key="amount" data-field-name="amount" formControlName="amount"    type="number"  show.bind="true"></div>
+                                 @if(getValidationMessage() && getControl() && getControl().invalid && getControl().touched){<span placement="top" container="body" tooltip="{{getValidationMessage()}}" class="app-label text-danger wi wi-error">
+                                                </span>}
+                                @if(getPendingSpinnerStatus()){
+                                    <div class="overlay"><span aria-hidden="true" class="form-field-spinner fa fa-circle-o-notch fa-spin form-control-feedback"></span></div>
+                                 }
+                                 @if(getValidationMessage()){<span class="sr-only" >{{getValidationMessage()}}</span>}
+                             </div>
+                        </ng-template>
+                    
+                                </div>
+                            <div wmTableColumn  binding="transactedAt" caption="Date" index="3" headerIndex="3"  [formGroup]="table_1.ngform" >
+                    
+                                <ng-template #inlineWidgetTmpl let-row="row" let-getControl="getControl" let-getValidationMessage="getValidationMessage" let-getPendingSpinnerStatus="getPendingSpinnerStatus">
+                            <div data-col-identifier="transactedAt" >
+                                 <wm-input #inlineWidget wmFormWidget key="transactedAt" data-field-name="transactedAt" formControlName="transactedAt"     type="text"  show.bind="true"></wm-input>
+                                 @if(getValidationMessage() && getControl() && getControl().invalid && getControl().touched){<span placement="top" container="body" tooltip="{{getValidationMessage()}}" class="app-label text-danger wi wi-error">
+                                                </span>}
+                                @if(getPendingSpinnerStatus()){
+                                    <div class="overlay"><span aria-hidden="true" class="form-field-spinner fa fa-circle-o-notch fa-spin form-control-feedback"></span></div>
+                                 }
+                                 @if(getValidationMessage()){<span class="sr-only" >{{getValidationMessage()}}</span>}
+                             </div>
+                        </ng-template>
+                    
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {{onPageContentReady()}}}</ng-container></div></main>
+    </div>

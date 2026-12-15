@@ -1,0 +1,12 @@
+--- src/app/pages/CustomerSearch/CustomerSearch.component.html	2026-12-09 00:57:38.000000000 +0000
++++ src/app/pages/CustomerSearch/CustomerSearch.component.html	2026-12-09 08:43:20.977966651 +0000
+@@ -5,7 +5,8 @@
+             <div wmLayoutGrid  name="layoutgrid1">
+                 <div wmLayoutGridRow  name="gridrow1" class="d-flex-align-center padding-vertical-xl">
+                     <div wmLayoutGridColumn  columnwidth="9" name="gridcolumn1" horizontalalign="left">
+-                        <h3 wmLabel #wm_label16="wmLabel"  class="h3 margin-0" type="h3" name="label1" caption="Customers"></h3></div>
++                        <h3 wmLabel #wm_label16="wmLabel"  class="h3 margin-0" type="h3" name="label1" caption="Customers &amp; Accounts"></h3>
++                        <button wmButton #wm_button1="wmButton" [attr.aria-label]="wm_button1.arialabel || (wm_button1.badgevalue ? wm_button1.caption + ' ' + wm_button1.badgevalue : wm_button1.caption) || null"  name="activityBtn" caption="View activity" class="btn-default" iconclass="wi wi-history" click.event="activityBtnClick($event, widget)"></button></div>
+                     <div wmLayoutGridColumn  columnwidth="3" name="gridcolumn2">
+                         <div wmContainer partialContainer wmSmoothscroll="false"  name="container1" content="headerPartial"></div></div></div>
+                 <div wmContainer partialContainer wmSmoothscroll="false"  name="container3" class="bg-default p-b-sm r-base">

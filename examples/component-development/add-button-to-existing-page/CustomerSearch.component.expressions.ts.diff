@@ -1,0 +1,22 @@
+--- src/app/pages/CustomerSearch/CustomerSearch.component.expressions.ts	2026-12-09 00:57:38.000000000 +0000
++++ src/app/pages/CustomerSearch/CustomerSearch.component.expressions.ts	2026-12-09 08:43:23.492352194 +0000
+@@ -572,4 +572,18 @@
+         },
+         []
+     ],
++    "activityBtnClick($event, widget)": [function(_plus, _minus, _isDef, _ctx, locals) {
++            "use strict";
++            var v0, v1, v2, v3, v4, ctx;
++            v0 = Object.assign({}, locals);
++            Object.setPrototypeOf(v0, _ctx);
++            ctx = v0;
++            v1 = ctx&&ctx.$event;
++            v2 = ctx&&ctx.widget;
++            v3 = ctx&&ctx.activityBtnClick;
++            v4 = v3&&v3.bind(_ctx)(v1,v2);
++            return v4;
++        },
++        []
++    ],
+ };
+\ No newline at end of file

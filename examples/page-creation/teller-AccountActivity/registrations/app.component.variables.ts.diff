@@ -1,0 +1,22 @@
+--- src/app/app.component.variables.ts	2026-12-09 00:57:38.000000000 +0000
++++ src/app/app.component.variables.ts	2026-12-09 08:41:10.744726933 +0000
+@@ -1,4 +1,19 @@
+ export const variables = {
++  "goToPage_AccountActivity" : {
++    "_id" : "wm-goToPage_AccountActivity-wm.NavigationAction-1796805670742",
++    "name" : "goToPage_AccountActivity",
++    "owner" : "App",
++    "category" : "wm.NavigationAction",
++    "dataBinding" : [ {
++      "target" : "pageName",
++      "value" : "AccountActivity",
++      "type" : "string"
++    } ],
++    "operation" : "gotoPage",
++    "pageName" : "AccountActivity",
++    "dataSet" : [ ],
++    "pageTransitions" : "none"
++  },
+   "appNotification" : {
+     "_id" : "wm-appErrorHandler-wm.NotificationAction-1454664620943",
+     "name" : "appNotification",

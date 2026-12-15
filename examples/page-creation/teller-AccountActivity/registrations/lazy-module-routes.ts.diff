@@ -1,0 +1,15 @@
+--- src/framework/util/lazy-module-routes.ts	2026-12-09 00:57:40.000000000 +0000
++++ src/framework/util/lazy-module-routes.ts	2026-12-09 08:53:49.628543794 +0000
+@@ -60,6 +60,12 @@
+             import("src/app/partials/topnav/topnav.component").then(
+                 m => m.TopnavComponent
+             )
++    },
++    activitySummary: {
++        loadComponent: () =>
++            import("src/app/partials/activitySummary/activitySummary.component").then(
++                m => m.ActivitySummaryComponent
++            )
+     }
+ }
+ export const prefabPartialLazyModules = {}

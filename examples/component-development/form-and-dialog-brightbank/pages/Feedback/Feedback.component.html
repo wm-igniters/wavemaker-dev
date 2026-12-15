@@ -1,0 +1,83 @@
+<div wmPage #wm_page4="wmPage" data-role="pageContainer" [attr.aria-label]="wm_page4.arialabel"  pagetitle="Feedback" name="page1">
+    <header wmHeader #wm_header2="wmHeader" partialContainer data-role="page-header" role="banner" [attr.aria-label]="wm_header2.arialabel || 'Page header'"  content="header" name="header1"></header>
+    <main wmContent data-role="page-content" role="main"  name="content1">
+        <aside wmLeftPanel #wm_left_panel2="wmLeftPanel" partialContainer data-role="page-left-panel" [attr.aria-label]="wm_left_panel2.arialabel || 'Left navigation panel'" wmSmoothscroll="false"  columnwidth="2" content="leftnav" name="left_panel1"></aside>
+        <div wmPageContent  wmSmoothscroll="false"  columnwidth="10" name="page_content1" class="spacing-large"><ng-container >@if (compilePageContent) {
+            <form wmForm data-role=""  #form_1 ngNativeValidate [formGroup]="form_1.ngform" [noValidate]="form_1.validationtype !== 'html'"
+                                class="" [class]="form_1.captionAlignClass" [autocomplete]="form_1.autocomplete ? 'on' : 'off'" captionposition=top  name="feedbackForm" title="Send us feedback" captionposition="top" dataset.bind="Variables.stvFeedback.dataSet" submit.event="feedbackFormSubmit($event, widget, $formData)" datasource.bind="Variables.stvFeedback" numberOfFields="3">
+                        
+                <div wmLayoutGrid  name="fbGrid">
+                    <div wmLayoutGridRow  name="fbRow1">
+                        <div wmLayoutGridColumn  name="fbCol1" columnwidth="6">
+                            <div data-role="form-field" [formGroup]="form_1.ngform" wmFormField wmCaptionPosition #formfield_1="wmFormField" widgettype="text" [hidden]="!formfield_1.show"  name="email" key="email" displayname="Email" type="string" inputtype="email" required="true" __validationId="wmform-field-error-deea-2933-c653" __widgetType="text" placeholder="Enter value">
+                                    <div class="live-field form-group app-composite-widget clearfix caption-{{form_1.captionposition}}" widget="text">
+                                        <label [hidden]="!formfield_1.displayname" class="app-label control-label formfield-label {{form_1._captionClass}}"
+                                                    [ngStyle]="{width: form_1.captionsize}" [ngClass]="{'text-danger': formfield_1._control?.invalid && formfield_1._control?.touched && form_1.isUpdateMode,
+                                                     required: form_1.isUpdateMode && formfield_1.required}" [attr.aria-label]="formfield_1.displayname ? null : formfield_1.arialabel" [textContent]="formfield_1.displayname"> </label>
+                                        <div [ngClass]="formfield_1.displayname ? form_1._widgetClass : 'col-sm-12'">
+                                             <span class="form-control-static app-label"
+                                                   [hidden]="form_1.isUpdateMode || formfield_1.viewmodewidget === 'default' || formfield_1.widgettype === 'upload'" [innerHTML]="formfield_1.getCaption()"></span>
+                                            <wm-input [class.hidden]="!form_1.isUpdateMode && formfield_1.viewmodewidget !== 'default'" formControlName="email"  focus.event="_onFocusField($event);" blur.event="_onBlurField($event);" [ngClass]="undefined" #formWidget name="email_formWidget"   required=true type="email"  show.bind="true"></wm-input>
+                                            @if(formfield_1.showPendingSpinner){ <span aria-hidden="true" class="form-field-spinner fa fa-circle-o-notch fa-spin form-control-feedback"></span>}
+                                            @if(!(formfield_1._control?.invalid && formfield_1._control?.touched) && form_1.isUpdateMode){ <p class="help-block" aria-hidden="true" role="alert" aria-live="polite" [textContent]="formfield_1.hint"></p> }
+                                            @if (formfield_1._control?.invalid && formfield_1._control?.touched && form_1.isUpdateMode) {
+                                                              <p class="help-block text-danger" aria-hidden="false" role="alert" aria-live="assertive" [attr.aria-label]="formfield_1.validationmessage" id="wmform-field-error-deea-2933-c653">
+                                                                <span aria-hidden="true" [textContent]="formfield_1.validationmessage"></span>
+                                                              </p>}
+                                        </div>
+                                    </div></div>
+                        </div>
+                        <div wmLayoutGridColumn  name="fbCol2" columnwidth="6">
+                            <div data-role="form-field" [formGroup]="form_1.ngform" wmFormField wmCaptionPosition #formfield_2="wmFormField" widgettype="select" [hidden]="!formfield_2.show"  name="rating" key="rating" displayname="Rating" type="number" dataset="1,2,3,4,5" __validationId="wmform-field-error-0277-c138-cf6a" __widgetType="select" placeholder="Select value">
+                                    <div class="live-field form-group app-composite-widget clearfix caption-{{form_1.captionposition}}" widget="select">
+                                        <label [hidden]="!formfield_2.displayname" class="app-label control-label formfield-label {{form_1._captionClass}}"
+                                                    [ngStyle]="{width: form_1.captionsize}" [ngClass]="{'text-danger': formfield_2._control?.invalid && formfield_2._control?.touched && form_1.isUpdateMode,
+                                                     required: form_1.isUpdateMode && formfield_2.required}" [attr.aria-label]="formfield_2.displayname ? null : formfield_2.arialabel" [textContent]="formfield_2.displayname"> </label>
+                                        <div [ngClass]="formfield_2.displayname ? form_1._widgetClass : 'col-sm-12'">
+                                             <span class="form-control-static app-label"
+                                                   [hidden]="form_1.isUpdateMode || formfield_2.viewmodewidget === 'default' || formfield_2.widgettype === 'upload'" [innerHTML]="formfield_2.getCaption()"></span>
+                                            <wm-select  [class.hidden]="!form_1.isUpdateMode && formfield_2.viewmodewidget !== 'default'" formControlName="rating"  focus.event="_onFocusField($event);" blur.event="_onBlurField($event);" [ngClass]="undefined" #formWidget name="rating_formWidget"  show.bind="true"></wm-select>
+                                            @if(formfield_2.showPendingSpinner){ <span aria-hidden="true" class="form-field-spinner fa fa-circle-o-notch fa-spin form-control-feedback"></span>}
+                                            @if(!(formfield_2._control?.invalid && formfield_2._control?.touched) && form_1.isUpdateMode){ <p class="help-block" aria-hidden="true" role="alert" aria-live="polite" [textContent]="formfield_2.hint"></p> }
+                                            @if (formfield_2._control?.invalid && formfield_2._control?.touched && form_1.isUpdateMode) {
+                                                              <p class="help-block text-danger" aria-hidden="false" role="alert" aria-live="assertive" [attr.aria-label]="formfield_2.validationmessage" id="wmform-field-error-0277-c138-cf6a">
+                                                                <span aria-hidden="true" [textContent]="formfield_2.validationmessage"></span>
+                                                              </p>}
+                                        </div>
+                                    </div></div>
+                        </div>
+                    </div>
+                    <div wmLayoutGridRow  name="fbRow2">
+                        <div wmLayoutGridColumn  name="fbCol3" columnwidth="12">
+                            <div data-role="form-field" [formGroup]="form_1.ngform" wmFormField wmCaptionPosition #formfield_3="wmFormField" widgettype="textarea" [hidden]="!formfield_3.show"  name="message" key="message" displayname="Message" type="string" required="true" __validationId="wmform-field-error-4ea6-bc9d-053c" __widgetType="textarea" placeholder="Enter value">
+                                    <div class="live-field form-group app-composite-widget clearfix caption-{{form_1.captionposition}}" widget="textarea">
+                                        <label [hidden]="!formfield_3.displayname" class="app-label control-label formfield-label {{form_1._captionClass}}"
+                                                    [ngStyle]="{width: form_1.captionsize}" [ngClass]="{'text-danger': formfield_3._control?.invalid && formfield_3._control?.touched && form_1.isUpdateMode,
+                                                     required: form_1.isUpdateMode && formfield_3.required}" [attr.aria-label]="formfield_3.displayname ? null : formfield_3.arialabel" [textContent]="formfield_3.displayname"> </label>
+                                        <div [ngClass]="formfield_3.displayname ? form_1._widgetClass : 'col-sm-12'">
+                                             <span class="form-control-static app-label"
+                                                   [hidden]="form_1.isUpdateMode || formfield_3.viewmodewidget === 'default' || formfield_3.widgettype === 'upload'" [innerHTML]="formfield_3.getCaption()"></span>
+                                            <wm-textarea [class.hidden]="!form_1.isUpdateMode && formfield_3.viewmodewidget !== 'default'" formControlName="message"  focus.event="_onFocusField($event);" blur.event="_onBlurField($event);" [ngClass]="undefined" #formWidget name="message_formWidget"  required=true  show.bind="true"></wm-textarea>
+                                            @if(formfield_3.showPendingSpinner){ <span aria-hidden="true" class="form-field-spinner fa fa-circle-o-notch fa-spin form-control-feedback"></span>}
+                                            @if(!(formfield_3._control?.invalid && formfield_3._control?.touched) && form_1.isUpdateMode){ <p class="help-block" aria-hidden="true" role="alert" aria-live="polite" [textContent]="formfield_3.hint"></p> }
+                                            @if (formfield_3._control?.invalid && formfield_3._control?.touched && form_1.isUpdateMode) {
+                                                              <p class="help-block text-danger" aria-hidden="false" role="alert" aria-live="assertive" [attr.aria-label]="formfield_3.validationmessage" id="wmform-field-error-4ea6-bc9d-053c">
+                                                                <span aria-hidden="true" [textContent]="formfield_3.validationmessage"></span>
+                                                              </p>}
+                                        </div>
+                                    </div></div>
+                        </div>
+                    </div>
+                </div>
+                <div wmFormAction name="reset"  name="reset" key="reset" display-name="Clear" class="form-reset btn-default" type="reset" ></div>
+                <div wmFormAction name="save"  name="save" key="save" display-name="Send" class="form-save btn-primary" type="submit" ></div>
+            </form>
+            <div wmDialog  name="thanksDialog" title="Thank you" iconclass="wi wi-check" aria-modal="true" role="dialog" wm-navigable-element="true"><ng-template #dialogBody>
+                <p wmLabel #wm_label1="wmLabel"  name="thanksLabel" caption.bind="&apos;Thanks &apos; + Variables.stvFeedback.dataSet.email + &apos;, we received your feedback.&apos;" type="p"></p>
+                <ng-template #dialogFooter><div wmDialogFooter data-identfier="actions"  name="thanksActions">
+                    <button wmButton #wm_button1="wmButton" [attr.aria-label]="wm_button1.arialabel || (wm_button1.badgevalue ? wm_button1.caption + ' ' + wm_button1.badgevalue : wm_button1.caption) || null"  name="thanksOk" caption="OK" class="btn-primary" click.event="Widgets.thanksDialog.close()"></button>
+                </div></ng-template>
+            </ng-template></div>
+        {{onPageContentReady()}}}</ng-container></div>
+    </main>
+</div>

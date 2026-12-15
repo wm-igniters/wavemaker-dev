@@ -1,0 +1,1030 @@
+{
+ "<app-empty-page>": [
+  {
+   "name": "EmptyPageComponent",
+   "from": "@wm/runtime/base",
+   "selector": "app-empty-page"
+  }
+ ],
+ "<app-page-outlet>": [
+  {
+   "name": "PageWrapperComponent",
+   "from": "@wm/runtime/dynamic",
+   "selector": "app-page-outlet"
+  }
+ ],
+ "<app-root>": [
+  {
+   "name": "AppComponent",
+   "from": "@wm/runtime/base",
+   "selector": "app-root"
+  }
+ ],
+ "<app-spinner>": [
+  {
+   "name": "AppSpinnerComponent",
+   "from": "@wm/runtime/base",
+   "selector": "app-spinner"
+  }
+ ],
+ "<wm-datetimepicker>": [
+  {
+   "name": "DateTimePickerComponent",
+   "from": "@wm/components/input/epoch/date-time-picker",
+   "selector": "wm-datetimepicker"
+  }
+ ],
+ "<wm-input>": [
+  {
+   "name": "InputCalendarComponent",
+   "from": "@wm/components/input/text",
+   "selector": "wm-input[type=\"date\"], wm-input[type=\"datetime-local\"], wm-input[type=\"month\"], wm-input[type=\"time\"], wm-input[type=\"week\"]"
+  },
+  {
+   "name": "InputColorComponent",
+   "from": "@wm/components/input/text",
+   "selector": "wm-input[type=\"color\"]"
+  },
+  {
+   "name": "InputEmailComponent",
+   "from": "@wm/components/input/text",
+   "selector": "wm-input[type=\"email\"]"
+  },
+  {
+   "name": "InputTextComponent",
+   "from": "@wm/components/input/text",
+   "selector": "wm-input[type=\"text\"], wm-input:not([type]), wm-input[type=\"password\"], wm-input[type=\"search\"], wm-input[type=\"tel\"], wm-input[type=\"url\"]"
+  },
+  {
+   "name": "InputNumberComponent",
+   "from": "@wm/components/input/text",
+   "selector": "wm-input[type=\"number\"]"
+  }
+ ],
+ "<wm-picker>": [
+  {
+   "name": "PickerComponent",
+   "from": "@wm/components/input/epoch/picker",
+   "selector": "wm-picker"
+  }
+ ],
+ "<wm-pickergroup>": [
+  {
+   "name": "PickerGroupComponent",
+   "from": "@wm/components/input/epoch/picker",
+   "selector": "wm-pickergroup"
+  }
+ ],
+ "<wm-popover>": [
+  {
+   "name": "PopoverComponent",
+   "from": "@wm/components/navigation/popover",
+   "selector": "wm-popover"
+  }
+ ],
+ "<wm-prefab-preview>": [
+  {
+   "name": "PrefabPreviewComponent",
+   "from": "@wm/runtime/base",
+   "selector": "wm-prefab-preview"
+  }
+ ],
+ "<wm-select>": [
+  {
+   "name": "SelectComponent",
+   "from": "@wm/components/input/select",
+   "selector": "wm-select"
+  }
+ ],
+ "<wm-textarea>": [
+  {
+   "name": "TextareaComponent",
+   "from": "@wm/components/input/textarea",
+   "selector": "wm-textarea"
+  }
+ ],
+ "<wm-timepicker>": [
+  {
+   "name": "TimePickerComponent",
+   "from": "@wm/components/input/epoch/date-time-picker",
+   "selector": "wm-timepicker"
+  }
+ ],
+ "accessroles": [
+  {
+   "name": "AccessrolesDirective",
+   "from": "@wm/runtime/base",
+   "selector": "[accessroles]"
+  }
+ ],
+ "custom-toaster-component": [
+  {
+   "name": "CustomToasterComponent",
+   "from": "@wm/runtime/base",
+   "selector": "[custom-toaster-component]"
+  }
+ ],
+ "customWidgetContainer": [
+  {
+   "name": "CustomWidgetContainerDirective",
+   "from": "@wm/components/base",
+   "selector": "[customWidgetContainer][widgetname]"
+  }
+ ],
+ "dependson": [
+  {
+   "name": "DependsonDirective",
+   "from": "@wm/components/data/form",
+   "selector": "[dependson]"
+  }
+ ],
+ "lazyLoad": [
+  {
+   "name": "LazyLoadDirective",
+   "from": "@wm/components/base",
+   "selector": "[lazyLoad]"
+  }
+ ],
+ "partialContainer": [
+  {
+   "name": "PartialContainerDirective",
+   "from": "@wm/components/base",
+   "selector": "[partialContainer]"
+  },
+  {
+   "name": "PartialParamHandlerDirective",
+   "from": "@wm/components/base",
+   "selector": "[partialContainer]"
+  }
+ ],
+ "prefabname": [
+  {
+   "name": "PrefabDirective",
+   "from": "@wm/runtime/base",
+   "selector": "[wmPrefab][prefabname]"
+  }
+ ],
+ "redrawable": [
+  {
+   "name": "RedrawableDirective",
+   "from": "@wm/components/base",
+   "selector": "[redrawable]"
+  }
+ ],
+ "scrollableHandler": [
+  {
+   "name": "ScrollableDirective",
+   "from": "@wm/components/basic/search",
+   "selector": "[scrollableHandler]"
+  }
+ ],
+ "textContent": [
+  {
+   "name": "TextContentDirective",
+   "from": "@wm/components/base",
+   "selector": "[textContent]"
+  }
+ ],
+ "type": [
+  {
+   "name": "InputCalendarComponent",
+   "from": "@wm/components/input/text",
+   "selector": "wm-input[type=\"date\"], wm-input[type=\"datetime-local\"], wm-input[type=\"month\"], wm-input[type=\"time\"], wm-input[type=\"week\"]"
+  },
+  {
+   "name": "InputColorComponent",
+   "from": "@wm/components/input/text",
+   "selector": "wm-input[type=\"color\"]"
+  },
+  {
+   "name": "InputEmailComponent",
+   "from": "@wm/components/input/text",
+   "selector": "wm-input[type=\"email\"]"
+  },
+  {
+   "name": "InputTextComponent",
+   "from": "@wm/components/input/text",
+   "selector": "wm-input[type=\"text\"], wm-input:not([type]), wm-input[type=\"password\"], wm-input[type=\"search\"], wm-input[type=\"tel\"], wm-input[type=\"url\"]"
+  },
+  {
+   "name": "InputNumberComponent",
+   "from": "@wm/components/input/text",
+   "selector": "wm-input[type=\"number\"]"
+  }
+ ],
+ "widgetname": [
+  {
+   "name": "CustomWidgetContainerDirective",
+   "from": "@wm/components/base",
+   "selector": "[customWidgetContainer][widgetname]"
+  }
+ ],
+ "wmAccordion": [
+  {
+   "name": "AccordionDirective",
+   "from": "@wm/components/containers/accordion",
+   "selector": "div[wmAccordion]"
+  }
+ ],
+ "wmAccordionPane": [
+  {
+   "name": "AccordionPaneComponent",
+   "from": "@wm/components/containers/accordion",
+   "selector": "div[wmAccordionPane]"
+  }
+ ],
+ "wmAlertDialog": [
+  {
+   "name": "AlertDialogComponent",
+   "from": "@wm/components/dialogs/alert-dialog",
+   "selector": "div[wmAlertDialog]"
+  }
+ ],
+ "wmAnchor": [
+  {
+   "name": "AnchorComponent",
+   "from": "@wm/components/basic/anchor",
+   "selector": "a[wmAnchor]"
+  }
+ ],
+ "wmAudio": [
+  {
+   "name": "AudioComponent",
+   "from": "@wm/components/basic/audio",
+   "selector": "[wmAudio]"
+  }
+ ],
+ "wmBreadcrumb": [
+  {
+   "name": "BreadcrumbComponent",
+   "from": "@wm/components/navigation/breadcrumb",
+   "selector": "[wmBreadcrumb]"
+  }
+ ],
+ "wmButton": [
+  {
+   "name": "ButtonComponent",
+   "from": "@wm/components/input/button",
+   "selector": "button[wmButton]"
+  }
+ ],
+ "wmButtonGroup": [
+  {
+   "name": "ButtonGroupDirective",
+   "from": "@wm/components/input/button-group",
+   "selector": "[wmButtonGroup]"
+  }
+ ],
+ "wmCalendar": [
+  {
+   "name": "CalendarComponent",
+   "from": "@wm/components/input/calendar",
+   "selector": "[wmCalendar]"
+  }
+ ],
+ "wmCaptionPosition": [
+  {
+   "name": "CaptionPositionDirective",
+   "from": "@wm/components/input/caption-position",
+   "selector": "[wmCaptionPosition]"
+  }
+ ],
+ "wmCard": [
+  {
+   "name": "CardComponent",
+   "from": "@wm/components/data/card",
+   "selector": "[wmCard]"
+  }
+ ],
+ "wmCardActions": [
+  {
+   "name": "CardActionsDirective",
+   "from": "@wm/components/data/card",
+   "selector": "[wmCardActions]"
+  }
+ ],
+ "wmCardContent": [
+  {
+   "name": "CardContentComponent",
+   "from": "@wm/components/data/card",
+   "selector": "div[wmCardContent]"
+  }
+ ],
+ "wmCardFooter": [
+  {
+   "name": "CardFooterDirective",
+   "from": "@wm/components/data/card",
+   "selector": "[wmCardFooter]"
+  }
+ ],
+ "wmCarousel": [
+  {
+   "name": "CarouselDirective",
+   "from": "@wm/components/advanced/carousel",
+   "selector": "[wmCarousel]"
+  }
+ ],
+ "wmCarouselTemplate": [
+  {
+   "name": "CarouselTemplateDirective",
+   "from": "@wm/components/advanced/carousel",
+   "selector": "[wmCarouselTemplate]"
+  }
+ ],
+ "wmChart": [
+  {
+   "name": "ChartComponent",
+   "from": "@wm/components/chart",
+   "selector": "div[wmChart]"
+  }
+ ],
+ "wmCheckbox": [
+  {
+   "name": "CheckboxComponent",
+   "from": "@wm/components/input/checkbox",
+   "selector": "[wmCheckbox]"
+  }
+ ],
+ "wmCheckboxset": [
+  {
+   "name": "CheckboxsetComponent",
+   "from": "@wm/components/input/checkboxset",
+   "selector": "[wmCheckboxset]"
+  }
+ ],
+ "wmChips": [
+  {
+   "name": "ChipsComponent",
+   "from": "@wm/components/input/chips",
+   "selector": "[wmChips]"
+  }
+ ],
+ "wmColorPicker": [
+  {
+   "name": "ColorPickerComponent",
+   "from": "@wm/components/input/color-picker",
+   "selector": "[wmColorPicker]"
+  }
+ ],
+ "wmComposite": [
+  {
+   "name": "CompositeDirective",
+   "from": "@wm/components/input/composite",
+   "selector": "div[wmComposite]"
+  }
+ ],
+ "wmConfirmDialog": [
+  {
+   "name": "ConfirmDialogComponent",
+   "from": "@wm/components/dialogs/confirm-dialog",
+   "selector": "div[wmConfirmDialog]"
+  }
+ ],
+ "wmContainer": [
+  {
+   "name": "ContainerDirective",
+   "from": "@wm/components/base",
+   "selector": "[wmContainer]"
+  }
+ ],
+ "wmContent": [
+  {
+   "name": "ContentComponent",
+   "from": "@wm/components/page",
+   "selector": "[wmContent]"
+  }
+ ],
+ "wmCurrency": [
+  {
+   "name": "CurrencyComponent",
+   "from": "@wm/components/input/currency",
+   "selector": "[wmCurrency]"
+  }
+ ],
+ "wmCustomWidget": [
+  {
+   "name": "CustomWidgetDirective",
+   "from": "@wm/components/advanced/custom",
+   "selector": "[wmCustomWidget]"
+  }
+ ],
+ "wmDate": [
+  {
+   "name": "DateComponent",
+   "from": "@wm/components/input/epoch/date",
+   "selector": "[wmDate]"
+  }
+ ],
+ "wmDateTime": [
+  {
+   "name": "DatetimeComponent",
+   "from": "@wm/components/input/epoch/date-time",
+   "selector": "[wmDateTime]"
+  }
+ ],
+ "wmDialog": [
+  {
+   "name": "DialogComponent",
+   "from": "@wm/components/dialogs/design-dialog",
+   "selector": "div[wmDialog]"
+  },
+  {
+   "name": "LoginDialogDirective",
+   "from": "@wm/components/dialogs/login-dialog",
+   "selector": "[wmDialog][wmLoginDialog]"
+  }
+ ],
+ "wmDialogBody": [
+  {
+   "name": "DialogBodyDirective",
+   "from": "@wm/components/dialogs",
+   "selector": "div[wmDialogBody]"
+  }
+ ],
+ "wmDialogFooter": [
+  {
+   "name": "DialogFooterDirective",
+   "from": "@wm/components/dialogs",
+   "selector": "div[wmDialogFooter]"
+  }
+ ],
+ "wmDialogHeader": [
+  {
+   "name": "DialogHeaderComponent",
+   "from": "@wm/components/dialogs",
+   "selector": "div[wmDialogHeader]"
+  }
+ ],
+ "wmFileUpload": [
+  {
+   "name": "FileUploadComponent",
+   "from": "@wm/components/input/file-upload",
+   "selector": "[wmFileUpload]"
+  }
+ ],
+ "wmFooter": [
+  {
+   "name": "FooterDirective",
+   "from": "@wm/components/page/footer",
+   "selector": "[wmFooter]"
+  }
+ ],
+ "wmForm": [
+  {
+   "name": "FormComponent",
+   "from": "@wm/components/data/form",
+   "selector": "form[wmForm]"
+  }
+ ],
+ "wmFormAction": [
+  {
+   "name": "FormActionDirective",
+   "from": "@wm/components/data/form",
+   "selector": "[wmFormAction]"
+  }
+ ],
+ "wmFormField": [
+  {
+   "name": "FormFieldDirective",
+   "from": "@wm/components/data/form",
+   "selector": "[wmFormField]"
+  }
+ ],
+ "wmFormWidget": [
+  {
+   "name": "FormWidgetDirective",
+   "from": "@wm/components/data/form",
+   "selector": "[wmFormWidget]"
+  }
+ ],
+ "wmHeader": [
+  {
+   "name": "HeaderComponent",
+   "from": "@wm/components/page/header",
+   "selector": "[wmHeader]"
+  }
+ ],
+ "wmHtml": [
+  {
+   "name": "HtmlDirective",
+   "from": "@wm/components/basic/html",
+   "selector": "[wmHtml]"
+  }
+ ],
+ "wmIcon": [
+  {
+   "name": "IconComponent",
+   "from": "@wm/components/basic/icon",
+   "selector": "[wmIcon]"
+  }
+ ],
+ "wmIframe": [
+  {
+   "name": "IframeComponent",
+   "from": "@wm/components/basic/iframe",
+   "selector": "[wmIframe]"
+  }
+ ],
+ "wmIframeDialog": [
+  {
+   "name": "IframeDialogComponent",
+   "from": "@wm/components/dialogs/iframe-dialog",
+   "selector": "div[wmIframeDialog]"
+  }
+ ],
+ "wmItemTemplate": [
+  {
+   "name": "ItemTemplateDirective",
+   "from": "@wm/components/base",
+   "selector": "[wmItemTemplate]"
+  }
+ ],
+ "wmLabel": [
+  {
+   "name": "LabelDirective",
+   "from": "@wm/components/basic/label",
+   "selector": "[wmLabel]"
+  }
+ ],
+ "wmLayout": [
+  {
+   "name": "LayoutDirective",
+   "from": "@wm/components/page",
+   "selector": "[wmLayout]"
+  }
+ ],
+ "wmLayoutGrid": [
+  {
+   "name": "LayoutgridDirective",
+   "from": "@wm/components/containers/layout-grid",
+   "selector": "[wmLayoutGrid]"
+  }
+ ],
+ "wmLayoutGridColumn": [
+  {
+   "name": "LayoutGridColumnDirective",
+   "from": "@wm/components/containers/layout-grid",
+   "selector": "[wmLayoutGridColumn]"
+  }
+ ],
+ "wmLayoutGridRow": [
+  {
+   "name": "LayoutGridRowDirective",
+   "from": "@wm/components/containers/layout-grid",
+   "selector": "[wmLayoutGridRow]"
+  }
+ ],
+ "wmLeftPanel": [
+  {
+   "name": "LeftPanelDirective",
+   "from": "@wm/components/page/left-panel",
+   "selector": "[wmLeftPanel]"
+  }
+ ],
+ "wmLinearLayout": [
+  {
+   "name": "LinearLayoutDirective",
+   "from": "@wm/components/containers/linear-layout",
+   "selector": "[wmLinearLayout]"
+  }
+ ],
+ "wmLinearLayoutItem": [
+  {
+   "name": "LinearLayoutItemDirective",
+   "from": "@wm/components/containers/linear-layout",
+   "selector": "[wmLinearLayoutItem]"
+  }
+ ],
+ "wmList": [
+  {
+   "name": "ListComponent",
+   "from": "@wm/components/data/list",
+   "selector": "div[wmList]"
+  }
+ ],
+ "wmListItem": [
+  {
+   "name": "ListItemDirective",
+   "from": "@wm/components/data/list",
+   "selector": "[wmListItem]"
+  }
+ ],
+ "wmLiveActions": [
+  {
+   "name": "LiveActionsDirective",
+   "from": "@wm/components/data/form",
+   "selector": "[wmLiveActions]"
+  }
+ ],
+ "wmLiveFilter": [
+  {
+   "name": "LiveFilterDirective",
+   "from": "@wm/components/data/form",
+   "selector": "[wmLiveFilter]"
+  }
+ ],
+ "wmLiveForm": [
+  {
+   "name": "LiveFormDirective",
+   "from": "@wm/components/data/form",
+   "selector": "[wmLiveForm]"
+  }
+ ],
+ "wmLiveTable": [
+  {
+   "name": "LiveTableComponent",
+   "from": "@wm/components/data/live-table",
+   "selector": "[wmLiveTable]"
+  }
+ ],
+ "wmLogin": [
+  {
+   "name": "LoginComponent",
+   "from": "@wm/components/advanced/login",
+   "selector": "div[wmLogin]"
+  }
+ ],
+ "wmLoginDialog": [
+  {
+   "name": "LoginDialogDirective",
+   "from": "@wm/components/dialogs/login-dialog",
+   "selector": "[wmDialog][wmLoginDialog]"
+  }
+ ],
+ "wmMarquee": [
+  {
+   "name": "MarqueeDirective",
+   "from": "@wm/components/advanced/marquee",
+   "selector": "[wmMarquee]"
+  }
+ ],
+ "wmMenu": [
+  {
+   "name": "MenuComponent",
+   "from": "@wm/components/navigation/menu",
+   "selector": "[wmMenu]"
+  }
+ ],
+ "wmMenuDropdown": [
+  {
+   "name": "MenuDropdownComponent",
+   "from": "@wm/components/navigation/menu",
+   "selector": "ul[wmMenuDropdown]"
+  }
+ ],
+ "wmMenuDropdownItem": [
+  {
+   "name": "MenuDropdownItemComponent",
+   "from": "@wm/components/navigation/menu",
+   "selector": "li[wmMenuDropdownItem]"
+  }
+ ],
+ "wmMessage": [
+  {
+   "name": "MessageComponent",
+   "from": "@wm/components/base",
+   "selector": "[wmMessage]"
+  }
+ ],
+ "wmNav": [
+  {
+   "name": "NavComponent",
+   "from": "@wm/components/navigation/menu",
+   "selector": "[wmNav]"
+  }
+ ],
+ "wmNavItem": [
+  {
+   "name": "NavItemDirective",
+   "from": "@wm/components/navigation/menu",
+   "selector": "[wmNavItem]"
+  }
+ ],
+ "wmNavbar": [
+  {
+   "name": "NavbarComponent",
+   "from": "@wm/components/navigation/navbar",
+   "selector": "[wmNavbar]"
+  }
+ ],
+ "wmNavigationControl": [
+  {
+   "name": "NavigationControlDirective",
+   "from": "@wm/components/navigation/menu",
+   "selector": "[wmNavigationControl]"
+  }
+ ],
+ "wmNumber": [
+  {
+   "name": "NumberComponent",
+   "from": "@wm/components/input/number",
+   "selector": "[wmNumber]"
+  }
+ ],
+ "wmPage": [
+  {
+   "name": "PageDirective",
+   "from": "@wm/components/page",
+   "selector": "[wmPage]"
+  }
+ ],
+ "wmPageContent": [
+  {
+   "name": "PageContentComponent",
+   "from": "@wm/components/page",
+   "selector": "[wmPageContent]"
+  }
+ ],
+ "wmPagination": [
+  {
+   "name": "PaginationComponent",
+   "from": "@wm/components/data/pagination",
+   "selector": "[wmPagination]"
+  }
+ ],
+ "wmPanel": [
+  {
+   "name": "PanelComponent",
+   "from": "@wm/components/containers/panel",
+   "selector": "[wmPanel]"
+  }
+ ],
+ "wmParam": [
+  {
+   "name": "PartialParamDirective",
+   "from": "@wm/components/base",
+   "selector": "[wmParam]"
+  }
+ ],
+ "wmPartial": [
+  {
+   "name": "PartialDirective",
+   "from": "@wm/components/base",
+   "selector": "[wmPartial]"
+  }
+ ],
+ "wmPartialDialog": [
+  {
+   "name": "PartialDialogComponent",
+   "from": "@wm/components/dialogs/partial-dialog",
+   "selector": "div[wmPartialDialog]"
+  }
+ ],
+ "wmPicture": [
+  {
+   "name": "PictureDirective",
+   "from": "@wm/components/basic/picture",
+   "selector": "img[wmPicture]"
+  }
+ ],
+ "wmPrefab": [
+  {
+   "name": "PrefabDirective",
+   "from": "@wm/components/prefab",
+   "selector": "section[wmPrefab]"
+  },
+  {
+   "name": "PrefabDirective",
+   "from": "@wm/runtime/base",
+   "selector": "[wmPrefab][prefabname]"
+  }
+ ],
+ "wmPrefabContainer": [
+  {
+   "name": "PrefabContainerDirective",
+   "from": "@wm/components/prefab",
+   "selector": "[wmPrefabContainer]"
+  }
+ ],
+ "wmProgressBar": [
+  {
+   "name": "ProgressBarComponent",
+   "from": "@wm/components/basic/progress/progress-bar",
+   "selector": "[wmProgressBar]"
+  }
+ ],
+ "wmProgressCircle": [
+  {
+   "name": "ProgressCircleComponent",
+   "from": "@wm/components/basic/progress/progress-circle",
+   "selector": "[wmProgressCircle]"
+  }
+ ],
+ "wmRadioset": [
+  {
+   "name": "RadiosetComponent",
+   "from": "@wm/components/input/radioset",
+   "selector": "[wmRadioset]"
+  }
+ ],
+ "wmRating": [
+  {
+   "name": "RatingComponent",
+   "from": "@wm/components/input/rating",
+   "selector": "[wmRating]"
+  }
+ ],
+ "wmRepeatTemplate": [
+  {
+   "name": "RepeatTemplateDirective",
+   "from": "@wm/components/base",
+   "selector": "[wmRepeatTemplate]"
+  }
+ ],
+ "wmRichTextEditor": [
+  {
+   "name": "RichTextEditorComponent",
+   "from": "@wm/components/basic/rich-text-editor",
+   "selector": "div[wmRichTextEditor]"
+  }
+ ],
+ "wmRightPanel": [
+  {
+   "name": "RightPanelDirective",
+   "from": "@wm/components/page/right-panel",
+   "selector": "[wmRightPanel]"
+  }
+ ],
+ "wmRouterOutlet": [
+  {
+   "name": "RouterOutletDirective",
+   "from": "@wm/components/page",
+   "selector": "[wmRouterOutlet]"
+  }
+ ],
+ "wmSearch": [
+  {
+   "name": "SearchComponent",
+   "from": "@wm/components/basic/search",
+   "selector": "[wmSearch]"
+  }
+ ],
+ "wmShowInDevice": [
+  {
+   "name": "ShowInDeviceDirective",
+   "from": "@wm/components/base",
+   "selector": "[wmShowInDevice]"
+  }
+ ],
+ "wmSlider": [
+  {
+   "name": "SliderComponent",
+   "from": "@wm/components/input/slider",
+   "selector": "[wmSlider]"
+  }
+ ],
+ "wmSpaPage": [
+  {
+   "name": "SpaPageDirective",
+   "from": "@wm/components/page",
+   "selector": "[wmSpaPage]"
+  }
+ ],
+ "wmSpinner": [
+  {
+   "name": "SpinnerComponent",
+   "from": "@wm/components/basic/spinner",
+   "selector": "[wmSpinner]"
+  }
+ ],
+ "wmSwitch": [
+  {
+   "name": "SwitchComponent",
+   "from": "@wm/components/input/switch",
+   "selector": "[wmSwitch]"
+  }
+ ],
+ "wmTabPane": [
+  {
+   "name": "TabPaneComponent",
+   "from": "@wm/components/containers/tabs",
+   "selector": "div[wmTabPane]"
+  }
+ ],
+ "wmTable": [
+  {
+   "name": "TableComponent",
+   "from": "@wm/components/data/table",
+   "selector": "[wmTable]"
+  }
+ ],
+ "wmTableAction": [
+  {
+   "name": "TableActionDirective",
+   "from": "@wm/components/data/table",
+   "selector": "[wmTableAction]"
+  }
+ ],
+ "wmTableCUD": [
+  {
+   "name": "TableCUDDirective",
+   "from": "@wm/components/data/table",
+   "selector": "[wmTableCUD]"
+  }
+ ],
+ "wmTableColumn": [
+  {
+   "name": "TableColumnDirective",
+   "from": "@wm/components/data/table",
+   "selector": "[wmTableColumn]"
+  }
+ ],
+ "wmTableColumnGroup": [
+  {
+   "name": "TableColumnGroupDirective",
+   "from": "@wm/components/data/table",
+   "selector": "[wmTableColumnGroup]"
+  }
+ ],
+ "wmTableFilterSort": [
+  {
+   "name": "TableFilterSortDirective",
+   "from": "@wm/components/data/table",
+   "selector": "[wmTableFilterSort]"
+  }
+ ],
+ "wmTableRow": [
+  {
+   "name": "TableRowDirective",
+   "from": "@wm/components/data/table",
+   "selector": "[wmTableRow]"
+  }
+ ],
+ "wmTableRowAction": [
+  {
+   "name": "TableRowActionDirective",
+   "from": "@wm/components/data/table",
+   "selector": "[wmTableRowAction]"
+  }
+ ],
+ "wmTabs": [
+  {
+   "name": "TabsComponent",
+   "from": "@wm/components/containers/tabs",
+   "selector": "div[wmTabs]"
+  }
+ ],
+ "wmTile": [
+  {
+   "name": "TileDirective",
+   "from": "@wm/components/containers/tile",
+   "selector": "[wmTile]"
+  }
+ ],
+ "wmTime": [
+  {
+   "name": "TimeComponent",
+   "from": "@wm/components/input/epoch/time",
+   "selector": "[wmTime]"
+  }
+ ],
+ "wmTopNav": [
+  {
+   "name": "TopNavDirective",
+   "from": "@wm/components/page/top-nav",
+   "selector": "[wmTopNav]"
+  }
+ ],
+ "wmTree": [
+  {
+   "name": "TreeComponent",
+   "from": "@wm/components/basic/tree",
+   "selector": "ul[wmTree]"
+  }
+ ],
+ "wmVideo": [
+  {
+   "name": "VideoComponent",
+   "from": "@wm/components/basic/video",
+   "selector": "[wmVideo]"
+  }
+ ],
+ "wmWidgetContainer": [
+  {
+   "name": "CustomWidgetContainerDirective",
+   "from": "@wm/components/advanced/custom",
+   "selector": "[wmWidgetContainer]"
+  }
+ ],
+ "wmWizard": [
+  {
+   "name": "WizardComponent",
+   "from": "@wm/components/containers/wizard",
+   "selector": "div[wmWizard]"
+  }
+ ],
+ "wmWizardAction": [
+  {
+   "name": "WizardActionDirective",
+   "from": "@wm/components/containers/wizard",
+   "selector": "div[wmWizardAction]"
+  }
+ ],
+ "wmWizardStep": [
+  {
+   "name": "WizardStepComponent",
+   "from": "@wm/components/containers/wizard",
+   "selector": "form[wmWizardStep]"
+  }
+ ]
+}

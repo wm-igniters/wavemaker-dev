@@ -1,0 +1,14 @@
+.wm-app app-page-accountactivity .activity-count {
+    font-weight: 600;
+    color: var(--brand-primary, #2b5797);
+}
+
+.wm-app app-page-accountactivity .app-grid-layout .app-button + .app-button {
+    margin-left: 8px;
+}
+
+.wm-app app-page-accountactivity .activity-sparkline {
+    display: block;
+    color: var(--brand-primary, #2b5797);
+    margin: 4px 0 8px;
+}

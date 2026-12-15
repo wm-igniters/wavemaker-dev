@@ -1,0 +1,29 @@
+<!-- Studio-style source that was fed to scripts/wm-transpile.mjs to produce the content of
+     pages/AccountActivity/AccountActivity.component.html (between "@if (compilePageContent) {" and "{{onPageContentReady()}}}").
+     The <app-sparkline> element was added afterwards by hand (plain Angular component, see component-development/custom-angular-component). -->
+<wm-layoutgrid name="activityGrid">
+    <wm-gridrow name="activityRow1">
+        <wm-gridcolumn name="activityCol1" columnwidth="8">
+            <wm-label name="activityTitle" type="h3" class="h3" caption="bind:'Account activity for ' + (pageParams.accNumber || 'all accounts')"></wm-label>
+            <wm-label name="countLabel" class="activity-count" caption="bind:Variables.stvActivity.dataSet.length + ' transactions'"></wm-label>
+        </wm-gridcolumn>
+        <wm-gridcolumn name="activityCol2" columnwidth="4" horizontalalign="right">
+            <wm-button name="refreshBtn" caption="Refresh" class="btn-primary" iconclass="wi wi-refresh" on-click="refreshBtnClick($event, widget)"></wm-button>
+            <wm-button name="backBtn" caption="Back to customers" class="btn-default" on-click="Actions.goToPage_CustomerSearch.invoke()"></wm-button>
+        </wm-gridcolumn>
+    </wm-gridrow>
+    <wm-gridrow name="activityRow2">
+        <wm-gridcolumn name="activityCol3" columnwidth="12">
+            <wm-textarea name="notesArea" placeholder="Notes" datavalue="bind:pageParams.accNumber"></wm-textarea>
+            <wm-container name="summaryContainer" content="activitySummary">
+                <wm-param name="accNumber" value="bind:pageParams.accNumber" type="string"></wm-param>
+            </wm-container>
+            <wm-table name="activityTable" dataset="bind:Variables.stvActivity.dataSet" navigation="Basic" pagesize="10" nodatamessage="No transactions found." on-rowselect="activityTableRowselect($event, widget, row)">
+                <wm-table-column binding="accountNumber" caption="Account"></wm-table-column>
+                <wm-table-column binding="transactionType" caption="Type"></wm-table-column>
+                <wm-table-column binding="amount" caption="Amount" type="number"></wm-table-column>
+                <wm-table-column binding="transactedAt" caption="Date"></wm-table-column>
+            </wm-table>
+        </wm-gridcolumn>
+    </wm-gridrow>
+</wm-layoutgrid>

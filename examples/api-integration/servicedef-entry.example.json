@@ -1,0 +1,26 @@
+{
+  "teller_db_TransactionHistoryController_findRecentTransactions" : {
+    "id" : "teller_db_TransactionHistoryController_findRecentTransactions",
+    "crudOperationId" : "teller_db.TransactionHistoryController",
+    "service" : "teller_db",
+    "controller" : "TransactionHistoryController",
+    "operationType" : null,
+    "type" : "com.teller.teller_db.Page",
+    "wmServiceOperationInfo" : {
+      "name" : "teller_db_TransactionHistoryController_findRecentTransactions",
+      "methodType" : "get",
+      "relativePath" : "/teller_db/teller_db/TransactionHistory/recent",
+      "directPath" : null,
+      "httpMethod" : "get",
+      "parameters" : [
+        { "name" : "accountNumber", "parameterType" : "query", "required" : true, "type" : "java.lang.Integer", "readOnly" : false, "contentType" : null },
+        { "name" : "size", "parameterType" : "query", "required" : false, "type" : "String", "readOnly" : false, "contentType" : null }
+      ],
+      "definitions" : { },
+      "produces" : [ "application/json" ],
+      "consumes" : null,
+      "proxySettings" : { "web" : true, "mobile" : true, "withCredentials" : false },
+      "securityDefinitions" : [ ]
+    }
+  }
+}

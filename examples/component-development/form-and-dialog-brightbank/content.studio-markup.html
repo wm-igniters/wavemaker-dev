@@ -1,0 +1,25 @@
+<wm-form name="feedbackForm" title="Send us feedback" captionposition="top" dataset="bind:Variables.stvFeedback.dataSet" on-submit="feedbackFormSubmit($event, widget, $formData)">
+    <wm-layoutgrid name="fbGrid">
+        <wm-gridrow name="fbRow1">
+            <wm-gridcolumn name="fbCol1" columnwidth="6">
+                <wm-form-field name="email" key="email" displayname="Email" type="string" widget="text" inputtype="email" required="true"></wm-form-field>
+            </wm-gridcolumn>
+            <wm-gridcolumn name="fbCol2" columnwidth="6">
+                <wm-form-field name="rating" key="rating" displayname="Rating" type="number" widget="select" dataset="1,2,3,4,5"></wm-form-field>
+            </wm-gridcolumn>
+        </wm-gridrow>
+        <wm-gridrow name="fbRow2">
+            <wm-gridcolumn name="fbCol3" columnwidth="12">
+                <wm-form-field name="message" key="message" displayname="Message" type="string" widget="textarea" required="true"></wm-form-field>
+            </wm-gridcolumn>
+        </wm-gridrow>
+    </wm-layoutgrid>
+    <wm-form-action name="reset" key="reset" display-name="Clear" class="form-reset btn-default" type="reset"></wm-form-action>
+    <wm-form-action name="save" key="save" display-name="Send" class="form-save btn-primary" type="submit"></wm-form-action>
+</wm-form>
+<wm-dialog name="thanksDialog" title="Thank you" iconclass="wi wi-check">
+    <wm-label name="thanksLabel" caption="bind:'Thanks ' + Variables.stvFeedback.dataSet.email + ', we received your feedback.'"></wm-label>
+    <wm-dialogactions name="thanksActions">
+        <wm-button name="thanksOk" caption="OK" class="btn-primary" on-click="Widgets.thanksDialog.close()"></wm-button>
+    </wm-dialogactions>
+</wm-dialog>

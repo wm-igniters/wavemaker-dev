@@ -1,0 +1,9 @@
+--- src/app/partials/leftnav/leftnav.component.html	2026-12-09 00:59:28.000000000 +0000
++++ src/app/partials/leftnav/leftnav.component.html	2026-12-09 08:59:57.203508755 +0000
+@@ -24,5 +24,6 @@
+         <li wmNavItem role="listitem"  name="nav_item7" *accessroles="'Everyone'" show.bind="Variables.loggedInUser.dataSet.roles[0] ===&apos;Admin&apos; ? true : false">
+             <a wmAnchor #wm_anchor25="wmAnchor" role="link" data-identifier="anchor" [attr.aria-label]="wm_anchor25.arialabel || (wm_anchor25.badgevalue ? wm_anchor25.caption + ' ' + wm_anchor25.badgevalue : wm_anchor25.caption) || null"  name="anchorLocalization" iconclass="wi wi-globe fa-lg" caption.bind="appLocale.LABEL_LOCALIZATION" click.event="Actions.goToPage_Localization.invoke()" *accessroles="'Everyone'"></a>
+         </li>
++        <li wmNavItem role="listitem"  name="nav_feedback"><a wmAnchor #wm_anchor1="wmAnchor" role="link" data-identifier="anchor" [attr.aria-label]="wm_anchor1.arialabel || (wm_anchor1.badgevalue ? wm_anchor1.caption + ' ' + wm_anchor1.badgevalue : wm_anchor1.caption) || null"  name="feedbackLink" caption="Feedback" iconclass="wi wi-comment" click.event="Actions.goToPage_Feedback.invoke()"></a></li>
+     </ul>
+ }</ng-container></section>

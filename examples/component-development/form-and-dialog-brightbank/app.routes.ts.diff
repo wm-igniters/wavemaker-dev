@@ -1,0 +1,35 @@
+--- src/app/app.routes.ts	2026-12-09 00:59:28.000000000 +0000
++++ src/app/app.routes.ts	2026-12-09 08:55:36.523295918 +0000
+@@ -499,6 +499,32 @@
+                             nextState
+                         )
+                 ]
++            },
++            {
++                path: "Feedback",
++                pathMatch: "full",
++                loadComponent: () =>
++                    import("./pages/Feedback/Feedback.component").then(
++                        m => m.FeedbackComponent
++                    ),
++
++                data: {
++                    pageName: "Feedback"
++                },
++                canDeactivate: [
++                    (
++                        component: CanComponentDeactivate,
++                        currentRoute: ActivatedRouteSnapshot,
++                        currentState: RouterStateSnapshot,
++                        nextState: RouterStateSnapshot
++                    ) =>
++                        inject(CanDeactivateNgPageGuard).canDeactivate(
++                            component,
++                            currentRoute,
++                            currentState,
++                            nextState
++                        )
++                ]
+             }
+         ]
+     },
