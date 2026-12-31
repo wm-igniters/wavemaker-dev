@@ -1,11 +1,11 @@
 // ESM resolve hook: maps the "@wm/*" path aliases (normally resolved by tsconfig "paths")
-// to the installed @wavemaker/app-ng-runtime package, and resolves bare packages from the
+// to the installed WaveMaker runtime package (@wavemaker/ or @wavemaker-ai/app-ng-runtime), and resolves bare packages from the
 // application's node_modules. Used only by the offline helper scripts in this skill.
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const ROOT = process.env.WM_APP_ROOT;
-const RT = path.join(ROOT, 'node_modules/@wavemaker/app-ng-runtime');
+const RT = process.env.WM_RT_DIR || path.join(ROOT, 'node_modules/@wavemaker/app-ng-runtime');
 // Same special cases as the generated tsconfig.json "paths"
 const SPECIAL = {
   '@wm/components/input': 'components/input/default',

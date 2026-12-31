@@ -13,7 +13,7 @@ references/              detailed knowledge, loaded on demand (architecture, mar
                          styling, routing, APIs, dependencies, compatibility, troubleshooting, page creation,
                          component development, best practices, Studio-only limits, patterns, widget catalog,
                          validation report)
-scripts/                 wm-inspect, wm-transpile, wm-sync-imports, wm-expressions, wm-scaffold, wm-catalog (+ lib/, data/)
+scripts/                 wm-inspect, wm-transpile, wm-sync-imports, wm-expressions, wm-scaffold, wm-catalog, wm-services (+ lib/, data/)
 examples/                files from validated changes on the reference apps (compiled and exercised in a browser)
 ```
 
@@ -29,10 +29,10 @@ examples/                files from validated changes on the reference apps (com
 ## Requirements for the scripts
 
 - Node ≥ 20.6 (the generated apps require Node 22.23+).
-- `wm-inspect.mjs`, `wm-sync-imports.mjs`, `wm-scaffold.mjs`: no install needed.
+- `wm-inspect.mjs`, `wm-sync-imports.mjs`, `wm-scaffold.mjs`, `wm-services.mjs`: no install needed (`wm-services` reads the WaveMaker project source next to the app, or `--project <folder|zip>`).
 - `wm-transpile.mjs`, `wm-expressions.mjs`, `wm-catalog.mjs`: the app's dependencies must be installed
   (`npm install` in the app). They load the app's own `@wavemaker/app-ng-runtime`, so output always matches the
-  runtime version the app runs.
+  runtime version the app runs (`@wavemaker/…` for Studio 11.x, `@wavemaker-ai/…` for 12.x – detected automatically).
 
 ## Quick start
 
@@ -43,6 +43,6 @@ node <skill>/scripts/wm-inspect.mjs --app . --summary
 node <skill>/scripts/wm-inspect.mjs --app .
 ```
 
-Built against `@wavemaker/app-ng-runtime 11.16.2-rc.271` / Angular 22.2.0. For other runtime versions run
+Built against `@wavemaker/app-ng-runtime 11.16.2-rc.271` / Angular 22.2.0 and checked on `@wavemaker-ai/app-ng-runtime 12.1.3-rc.354` / Angular 22.2.1 (ngSkill). For other runtime versions run
 `node <skill>/scripts/wm-catalog.mjs --app .` once and `node <skill>/scripts/wm-expressions.mjs --app . --all --verify`
 to confirm the expression generator still matches.

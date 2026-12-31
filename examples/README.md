@@ -14,6 +14,6 @@ Chrome (backend calls stubbed). `*.diff` files are unified diffs against the unt
 | `variable-invocation/` | Invoking variables from markup and script, inputs, chaining | — |
 | `data-binding/` | Binding forms that were exercised (labels, tables, forms, partial params, formatters) | — |
 | `event-handling/` | Handler signatures with real examples | — |
-| `api-integration/` | servicedef entry + variable for an existing backend operation; direct call; HttpService | — |
+| `api-integration/` | servicedef entry + variable for an existing backend operation; direct call; HttpService; **`project-source-ngskill/`: services from the project source → servicedefs + generated HttpClient service bound to a list** | ngSkill (12.x) build + browser |
 | `styling/` | Scoped component CSS, app-wide overrides, theme variables | — |
 | `debugging/` | Four fault-injection cases with exact symptoms and fixes | Teller |

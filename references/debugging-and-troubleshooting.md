@@ -83,7 +83,7 @@ during skill validation on the reference apps.
 ### 12. Variable call fails or never happens
 | Symptom (console/network) | Cause | Fix |
 |---|---|---|
-| `Metadata missing for "<name>" … You did not Preview the app …` | `operationId` not in servicedefs | point to an existing operation or add the servicedef entry (`wm-inspect.mjs` checks) |
+| `Metadata missing for "<name>" … You did not Preview the app …`, no request sent ✓ validated (ngSkill) | `operationId` not in servicedefs – Studio exports only operations that a variable used, and sometimes not even those | `wm-services.mjs --app . list` then `servicedefs --used --write` (operation taken from the project source, services-from-project-source.md); restart `ng serve` |
 | no request at all | `startUpdate:false` and nobody invokes; `onBeforeUpdate` returned `false`; required input missing (toast "required field missing"); `inFlightBehavior: dontExecute` while busy | check the definition/handlers |
 | request to `https://<other-host>/services/...` blocked (CORS) | servicedef `proxySettings.mobile:false` + `directPath` (direct call) | enable CORS on that host or switch to proxied (`proxySettings` true + backend route) |
 | 401 → login page/dialog | not authenticated / session timeout | log in; check `App.onServiceError` 401 logic |
@@ -97,6 +97,9 @@ during skill validation on the reference apps.
 - Reading `variable.dataSet` inside the `invoke()` success callback returns the previous data (callback fires before the dataSet update).
 
 ### 14. App does not start locally / blank page
+- **Built app blank, network shows `services/servicedefs` 404** ✓ validated (ngSkill, 12.x): the built `index.html` has
+  no `<meta name="deployUrl">`, so the runtime is in preview mode and fetches servicedefs from the backend. Serve it
+  behind the WaveMaker backend, use `npm start`, or add the `deployUrl` meta (services-from-project-source.md).
 - **Symptoms:** console `Error bootstrapping app: {error: Requested resource not found …}` and 404 on `services/security/info` ✓ validated.
 - **Cause:** security-enabled apps load security config during bootstrap → backend required.
 - **Fix:** `ng serve` with `proxy.conf.js` targeting the deployed backend; for UI-only testing stub `/services/security/info`

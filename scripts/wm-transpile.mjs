@@ -21,7 +21,7 @@ if (args.includes('--help')) {
 }
 const appRoot = resolveAppRoot(opt('--app') || process.cwd());
 const input = opt('--in') ? fs.readFileSync(opt('--in'), 'utf8') : fs.readFileSync(0, 'utf8');
-const { transpiler, version } = await loadRuntime(appRoot);
+const { transpiler, version, pkg: rtPkg } = await loadRuntime(appRoot);
 
 const res = transpiler.transpile(input.trim());
 if (!res) {
@@ -60,7 +60,7 @@ for (const i of res.requiredWMComponents) {
 if (args.includes('--json')) {
   console.log(JSON.stringify({ runtime: version, markup, imports }, null, 2));
 } else {
-  console.log(`<!-- transpiled with @wavemaker/app-ng-runtime ${version} -->`);
+  console.log(`<!-- transpiled with ${rtPkg} ${version} -->`);
   console.log(markup);
   console.log('\n// ---- add to the component .ts (skip lines that already exist) ----');
   for (const i of imports) console.log(`import { ${i.name} as ${i.local} } from '${i.from}';`);

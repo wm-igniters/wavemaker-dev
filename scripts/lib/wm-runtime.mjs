@@ -6,6 +6,7 @@ import { register, createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
+import { runtimeInfo } from './wm-project.mjs';
 
 export function resolveAppRoot(dir) {
   let d = path.resolve(dir || process.cwd());
@@ -20,11 +21,13 @@ export function resolveAppRoot(dir) {
 let loaded = null;
 export async function loadRuntime(appRoot) {
   if (loaded) return loaded;
-  const rt = path.join(appRoot, 'node_modules/@wavemaker/app-ng-runtime');
+  const info = runtimeInfo(appRoot);
+  const rt = info.dir;
   if (!fs.existsSync(rt)) {
-    throw new Error(`@wavemaker/app-ng-runtime is not installed in ${appRoot}. Run "npm install" in the app first.`);
+    throw new Error(`${info.pkg} is not installed in ${appRoot}. Run "npm install" in the app first.`);
   }
   process.env.WM_APP_ROOT = appRoot;
+  process.env.WM_RT_DIR = rt;
   register(pathToFileURL(path.join(path.dirname(new URL(import.meta.url).pathname), 'wm-loader.mjs')));
   const req = createRequire(path.join(appRoot, 'package.json'));
   let JSDOM;
@@ -56,7 +59,7 @@ export async function loadRuntime(appRoot) {
       meta: () => null, getInstance: () => null,
     });
     const version = JSON.parse(fs.readFileSync(path.join(rt, 'package.json'), 'utf8')).version;
-    loaded = { transpiler, core, version, runtimeDir: rt };
+    loaded = { transpiler, core, version, runtimeDir: rt, pkg: info.pkg };
     return loaded;
   } finally {
     console.warn = origWarn;
