@@ -48,7 +48,7 @@ function existingBodies(src) {
   return map;
 }
 
-const { core, version } = await loadRuntime(appRoot);
+const { core, version, pkg: rtPkg } = await loadRuntime(appRoot);
 let totalMissing = 0, totalMismatch = 0, totalChecked = 0, totalWritten = 0;
 
 for (const comp of pickComponents()) {
@@ -107,6 +107,6 @@ for (const comp of pickComponents()) {
     totalWritten += block.split('[function(').length - 1;
   }
 }
-if (verify) console.log(`\nVerified ${totalChecked} existing expressions against @wavemaker/app-ng-runtime ${version}: ${totalMismatch} differ.`);
+if (verify) console.log(`\nVerified ${totalChecked} existing expressions against ${rtPkg} ${version}: ${totalMismatch} differ.`);
 else console.log(`\n${totalMissing} missing expression(s)${write ? `, ${totalWritten} written` : ' (run with --write to add them)'}. Runtime ${version}.`);
 process.exit(verify ? (totalMismatch ? 2 : 0) : 0);

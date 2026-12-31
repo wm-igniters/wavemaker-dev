@@ -5,10 +5,19 @@
 ```bash
 node scripts/wm-inspect.mjs --app . --summary        # runtime, Angular, TS, node/npm engines, installed runtime
 node -v && npm -v
-grep -E '"(@angular/core|@wavemaker/app-ng-runtime|typescript)"' package.json
+grep -E '"(@angular/core|@wavemaker(-ai)?/app-ng-runtime|typescript)"' package.json
 ```
 Reference apps: `@wavemaker/app-ng-runtime 11.16.2-rc.271`, Angular `22.2.0`, TypeScript `6.0.3`, ngx-bootstrap `22.0.0`,
 `engines: { node: "^22.23.4", npm: "^10.9.9" }` with `"engineStrict": true`, `.npmrc: legacy-peer-deps = true`.
+
+**Studio 12.x exports use the `@wavemaker-ai` npm scope** (ngSkill: `@wavemaker-ai/app-ng-runtime 12.1.3-rc.354`,
+`@wavemaker-ai/variables`, `@wavemaker-ai/foundation-css`, `@wavemaker-ai/custom-widgets-m3`, Angular `22.2.1`). The
+`@wm/*` aliases, folder layout (`node_modules/@wavemaker-ai/app-ng-runtime/<module>/fesm2022/index.mjs`) and generated
+code are the same; lazy bundle names change (`node_modules-wavemaker-ai-app-ng-runtime-scripts-datatable-datatable`).
+`@wavemaker/nvd3` and `@wavemaker/focus-trap` keep the old scope. All skill scripts detect the scope (validated on both:
+inspect, sync-imports, transpile, expressions --verify 33/33, catalog). 12.x adds the selectors `wm-app-icon`, `iconUrl`,
+`wmWizardStepper`, `wm-tree-node-template-host` – run `wm-catalog.mjs --app .` to refresh the catalog for a 12.x app.
+Wherever this skill says `node_modules/@wavemaker/app-ng-runtime`, read `@wavemaker-ai` for 12.x apps.
 
 ## Install
 

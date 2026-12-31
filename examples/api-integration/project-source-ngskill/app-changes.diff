@@ -1,0 +1,196 @@
+diff --git a/src/app/pages/employee/employee.component.expressions.ts b/src/app/pages/employee/employee.component.expressions.ts
+index d96391e..4c62fd9 100644
+--- a/src/app/pages/employee/employee.component.expressions.ts
++++ b/src/app/pages/employee/employee.component.expressions.ts
+@@ -60,4 +60,44 @@ export const expressionData = {
+         },
+         []
+     ],
++    "'User #1 (ServiceVariable getUsers): ' + Variables.getUsers.dataSet.username": [function(_plus, _minus, _isDef, getPPVal, _ppc, _ctx, locals) {
++            "use strict";
++            var v0, v1, v2, v3, v4, v5, ctx;
++            v0 = Object.assign({}, locals);
++            Object.setPrototypeOf(v0, _ctx);
++            ctx = v0;
++            v1 = ctx&&ctx.Variables;
++            v2 = v1&&v1.getUsers;
++            v3 = v2&&v2.dataSet;
++            v4 = v3&&v3.username;
++            v5 = _plus("User \u00231 \u0028ServiceVariable getUsers\u0029\u003a ",v4);
++            return v5;
++        },
++        []
++    ],
++    "Variables.employeeList.dataSet": [function(_plus, _minus, _isDef, getPPVal, _ppc, _ctx, locals) {
++            "use strict";
++            var v0, v1, v2, v3, ctx;
++            v0 = Object.assign({}, locals);
++            Object.setPrototypeOf(v0, _ctx);
++            ctx = v0;
++            v1 = ctx&&ctx.Variables;
++            v2 = v1&&v1.employeeList;
++            v3 = v2&&v2.dataSet;
++            return v3;
++        },
++        []
++    ],
++    "Variables.employeeList": [function(_plus, _minus, _isDef, getPPVal, _ppc, _ctx, locals) {
++            "use strict";
++            var v0, v1, v2, ctx;
++            v0 = Object.assign({}, locals);
++            Object.setPrototypeOf(v0, _ctx);
++            ctx = v0;
++            v1 = ctx&&ctx.Variables;
++            v2 = v1&&v1.employeeList;
++            return v2;
++        },
++        []
++    ],
+ };
+\ No newline at end of file
+diff --git a/src/app/pages/employee/employee.component.html b/src/app/pages/employee/employee.component.html
+index 34a6a9e..8fbedba 100644
+--- a/src/app/pages/employee/employee.component.html
++++ b/src/app/pages/employee/employee.component.html
+@@ -1,7 +1,8 @@
+ <div wmPage #wm_page1="wmPage" data-role="pageContainer" [attr.aria-label]="wm_page1.arialabel"  name="page" pagetitle="Employee" scripts-to-load="node_modules-jquery-ui-ui-widgets-droppable.js,node_modules-jquery-ui-ui-widgets-sortable.js"><aside wmLeftPanel #wm_left_panel1="wmLeftPanel" partialContainer data-role="page-left-panel" [attr.aria-label]="wm_left_panel1.arialabel || 'Left navigation panel'" wmSmoothscroll="false"  columnwidth="2" content="leftnav" name="leftpanel" navtype="rail" navheight="full"></aside>
+ <main wmContent data-role="page-content" role="main"  name="content"><header wmHeader #wm_header1="wmHeader" partialContainer data-role="page-header" role="banner" [attr.aria-label]="wm_header1.arialabel || 'Page header'"  content="header" name="header" height="auto"></header>
+ <div wmPageContent  wmSmoothscroll="false"  columnwidth="12" name="pagecontent"><ng-container >@if (compilePageContent) {
+-<div wmList wmLiveActions  itemclass="list-group-item" template="true" template-name="Text List" direction="column" alignment="top-left" gap="4" wrap="false" itemsperrow="xs-1 sm-1 md-1 lg-1" class="media-list" statehandler="URL" name="getUserList1" dataset.bind="Variables.getUsers.dataSet" navigation="None" datasource.bind="Variables.getUsers" itemattrs="{&quot;layout&quot;:&quot;inline&quot;,&quot;direction&quot;:&quot;column&quot;,&quot;alignment&quot;:&quot;top-left&quot;,&quot;gap&quot;:&quot;0&quot;,&quot;width&quot;:&quot;fill&quot;,&quot;wrap&quot;:&quot;false&quot;,&quot;height&quot;:&quot;hug&quot;,&quot;padding&quot;:&quot;12px&quot;,&quot;name&quot;:&quot;listtemplate1&quot;}"><ng-template #listTemplate let-item="item" let-$index="$index" let-itemRef="itemRef" let-$first="$first" let-$last="$last"  let-currentItemWidgets="currentItemWidgets" >
++<h4 wmLabel #wm_label1="wmLabel"  name="currentUserLabel" class="h4" caption.bind="&apos;User #1 (ServiceVariable getUsers): &apos; + Variables.getUsers.dataSet.username" type="h4"></h4>
++<div wmList wmLiveActions  itemclass="list-group-item" template="true" template-name="Text List" direction="column" alignment="top-left" gap="4" wrap="false" itemsperrow="xs-1 sm-1 md-1 lg-1" class="media-list" statehandler="URL" name="getUserList1" dataset.bind="Variables.employeeList.dataSet" navigation="None" datasource.bind="Variables.employeeList" itemattrs="{&quot;layout&quot;:&quot;inline&quot;,&quot;direction&quot;:&quot;column&quot;,&quot;alignment&quot;:&quot;top-left&quot;,&quot;gap&quot;:&quot;0&quot;,&quot;width&quot;:&quot;fill&quot;,&quot;wrap&quot;:&quot;false&quot;,&quot;height&quot;:&quot;hug&quot;,&quot;padding&quot;:&quot;12px&quot;,&quot;name&quot;:&quot;listtemplate1&quot;}"><ng-template #listTemplate let-item="item" let-$index="$index" let-itemRef="itemRef" let-$first="$first" let-$last="$last"  let-currentItemWidgets="currentItemWidgets" >
+ <p wmLabel #wm_label3="wmLabel"  caption.bind="item.username" class="h5" type="p" variant="default:h5" show="true" required="required" name="Title"></p>
+ <p wmLabel #wm_label4="wmLabel"  caption.bind="item.role" class="p" type="p" variant="default:p" show="true" required="required" name="Body"></p></ng-template></div>{{onPageContentReady()}}}</ng-container></div>
+ <footer wmFooter #wm_footer1="wmFooter" partialContainer data-role="page-footer" role="contentinfo" [attr.aria-label]="wm_footer1.arialabel || 'Page footer'"  content="footer" name="footer"></footer></main></div>
+diff --git a/src/app/pages/employee/employee.component.script.js b/src/app/pages/employee/employee.component.script.js
+index a4120bd..8f948a8 100644
+--- a/src/app/pages/employee/employee.component.script.js
++++ b/src/app/pages/employee/employee.component.script.js
+@@ -6,6 +6,7 @@ export const initScript = (Page, App, Utils) => {
+ 
+     /* perform any action on widgets/variables within this block */
+     Page.onReady = function() {
++        Page.loadEmployeeList(); // [wm-services] initial load
+         /*
+          * variables can be accessed through 'Page.Variables' property here
+          * e.g. to get dataSet in a staticVariable named 'loggedInUser' use following script
+@@ -17,4 +18,20 @@ export const initScript = (Page, App, Utils) => {
+          */
+     };
+ 
++    /* [wm-services] hrdb.findEmployees() -> Variables.employeeList  (Angular HttpClient via HrdbService; edit freely)
++     * Call again with other arguments, e.g. Page.loadEmployeeList({ page: 2, size: 20 }) */
++    Page.loadEmployeeList = async function(...args) {
++        try {
++            const res = await Page.hrdbService.findEmployees(...(args.length ? args : [{"size":50,"sort":"firstname asc"}]));
++            Page.Variables.employeeList.setData(res && Array.isArray(res.content) ? res.content : (res || []));
++            return res;
++        } catch (err) {
++            console.error('hrdb.findEmployees failed', err);
++            if (App.Actions.appNotification) {
++                App.Actions.appNotification.invoke({ message: 'Could not load employeeList', class: 'Error' });
++            }
++            throw err;
++        }
++    };
++
+ }
+\ No newline at end of file
+diff --git a/src/app/pages/employee/employee.component.ts b/src/app/pages/employee/employee.component.ts
+index ef16285..c52b0d0 100644
+--- a/src/app/pages/employee/employee.component.ts
++++ b/src/app/pages/employee/employee.component.ts
+@@ -1,4 +1,4 @@
+-import { Component, ViewEncapsulation, NO_ERRORS_SCHEMA, ChangeDetectionStrategy } from '@angular/core';
++import { Component, ViewEncapsulation, NO_ERRORS_SCHEMA, ChangeDetectionStrategy, inject } from '@angular/core';
+ import { UserDefinedExecutionContext } from '@wm/core';
+ import { initScript } from './employee.component.script';
+ import { getVariables } from './employee.component.variables';
+@@ -24,6 +24,7 @@ import { PaginationModule as ngxPaginationModule } from 'ngx-bootstrap/paginatio
+ import { LeftnavComponent as PartialLeftnavComponent} from '../../partials/leftnav/leftnav.component';
+ import { HeaderComponent as PartialHeaderComponent} from '../../partials/header/header.component';
+ import { FooterComponent as PartialFooterComponent} from '../../partials/footer/footer.component';
++import { HrdbService } from '../../extensions/services/hrdb.service';
+ 
+ 
+ const requiredComponentModules = [
+@@ -75,6 +76,9 @@ const requiredPartialModules: any[] = [
+ })
+ export class EmployeeComponent extends BasePageComponent {
+ 
++    /** HttpClient for the "hrdb" service (src/app/extensions/services). Use it in the script as Page.hrdbService. */
++    readonly hrdbService = inject(HrdbService);
++
+     override pageName = 'employee';
+     [key: string]: any;
+ 
+diff --git a/src/app/pages/employee/employee.component.variables.ts b/src/app/pages/employee/employee.component.variables.ts
+index 437f405..09f9cdc 100644
+--- a/src/app/pages/employee/employee.component.variables.ts
++++ b/src/app/pages/employee/employee.component.variables.ts
+@@ -26,6 +26,18 @@ export const variables = {
+         transformationRequired: false,
+         saveInPhonegap: false,
+         controller: "User"
++    },
++    employeeList: {
++        _id: "wm-employeeList-wm.Variable-1798701357863",
++        name: "employeeList",
++        owner: "Page",
++        category: "wm.Variable",
++        dataBinding: [],
++        dataSet: [],
++        type: "com.wavemaker.ngskill.hrdb.Employee",
++        isList: true,
++        twoWayBinding: false,
++        saveInPhonegap: false
+     }
+ }
+ 
+diff --git a/src/servicedefs/app-servicedefs.json b/src/servicedefs/app-servicedefs.json
+index 31f7ef9..78af2d0 100644
+--- a/src/servicedefs/app-servicedefs.json
++++ b/src/servicedefs/app-servicedefs.json
+@@ -1,4 +1,39 @@
+ {
+-  "serviceDefs" : { },
++  "serviceDefs" : {
++    "UserController_getUser" : {
++      "id" : "UserController_getUser",
++      "crudOperationId" : "hrdb.UserController",
++      "service" : "hrdb",
++      "controller" : "UserController",
++      "operationType" : null,
++      "type" : "com.wavemaker.ngskill.hrdb.User",
++      "wmServiceOperationInfo" : {
++        "name" : "UserController_getUser",
++        "methodType" : "get",
++        "relativePath" : "/hrdb/User/{userId}",
++        "directPath" : null,
++        "httpMethod" : "get",
++        "parameters" : [
++          {
++            "name" : "userId",
++            "parameterType" : "path",
++            "required" : true,
++            "type" : "java.lang.Integer",
++            "readOnly" : false,
++            "contentType" : null
++          }
++        ],
++        "definitions" : { },
++        "produces" : null,
++        "consumes" : null,
++        "proxySettings" : {
++          "web" : true,
++          "mobile" : true,
++          "withCredentials" : false
++        },
++        "securityDefinitions" : [ ]
++      }
++    }
++  },
+   "securityDefinitions" : null
+-}
+\ No newline at end of file
++}

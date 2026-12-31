@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { listComponents, appComponent, read, decodeEntities, markupExpressions, variableExpressions,
+import { runtimeInfo, listComponents, appComponent, read, decodeEntities, markupExpressions, variableExpressions,
   existingExpressionKeys, projectProperties, rel } from './lib/wm-project.mjs';
 
 const args = process.argv.slice(2);
@@ -38,20 +38,21 @@ const add = (level, where, msg, fix) => findings.push({ level, where, msg, fix }
 const pkg = JSON.parse(read(path.join(appRoot, 'package.json')) || '{}');
 const deps = { ...(pkg.dependencies || {}), ...(pkg.devDependencies || {}) };
 const props = projectProperties(appRoot);
-const installedRt = (() => { try { return JSON.parse(read(path.join(appRoot, 'node_modules/@wavemaker/app-ng-runtime/package.json'))).version; } catch (e) { return null; } })();
+const rtInfo = runtimeInfo(appRoot);
+const RT = rtInfo.pkg, SC = rtInfo.scope, installedRt = rtInfo.installed;
 const facts = {
   app: props.displayName, type: props.type, platform: props.platformType, homePage: props.homePage,
   securityEnabled: props.securityEnabled, defaultLanguage: props.defaultLanguage,
   supportedLanguages: Object.keys(props.supportedLanguages || {}),
-  wmRuntime: deps['@wavemaker/app-ng-runtime'], wmRuntimeInstalled: installedRt,
+  wmRuntimePackage: RT, wmRuntime: deps[RT], wmRuntimeInstalled: installedRt,
   angular: deps['@angular/core'], typescript: deps['typescript'], node: pkg.engines && pkg.engines.node, npm: pkg.engines && pkg.engines.npm,
   serviceDefSources: props.serviceDefSources,
 };
-if (installedRt && deps['@wavemaker/app-ng-runtime'] && installedRt !== deps['@wavemaker/app-ng-runtime'].replace(/^[\^~]/, '')) {
-  add('ERROR', 'node_modules', `Installed @wavemaker/app-ng-runtime ${installedRt} differs from package.json ${deps['@wavemaker/app-ng-runtime']}`, 'Run "npm install" (do not upgrade the runtime independently of @wavemaker/variables / foundation-css).');
+if (installedRt && deps[RT] && installedRt !== deps[RT].replace(/^[\^~]/, '')) {
+  add('ERROR', 'node_modules', `Installed ${RT} ${installedRt} differs from package.json ${deps[RT]}`, `Run "npm install" (do not upgrade the runtime independently of ${SC}/variables / foundation-css).`);
 }
-for (const p of ['@wavemaker/variables', '@wavemaker/foundation-css', '@wavemaker/custom-widgets-m3']) {
-  if (deps[p] && deps['@wavemaker/app-ng-runtime'] && deps[p] !== deps['@wavemaker/app-ng-runtime']) add('WARN', 'package.json', `${p} ${deps[p]} != @wavemaker/app-ng-runtime ${deps['@wavemaker/app-ng-runtime']}`, 'WaveMaker packages are released together; keep them on the same version.');
+for (const p of [`${SC}/variables`, `${SC}/foundation-css`, `${SC}/custom-widgets-m3`]) {
+  if (deps[p] && deps[RT] && deps[p] !== deps[RT]) add('WARN', 'package.json', `${p} ${deps[p]} != ${RT} ${deps[RT]}`, 'WaveMaker packages are released together; keep them on the same version.');
 }
 
 // ---------------------------------------------------------------- components
@@ -112,7 +113,7 @@ try {
   for (const s of proj.architect.build.options.scripts || []) if (typeof s === 'object' && s.inject === false) lazyBundles.add(s.bundleName + '.js');
 } catch (e) { /* ignore */ }
 const NEEDS_SCRIPTS = {
-  wmTable: ['node_modules-wavemaker-app-ng-runtime-scripts-datatable-datatable.js', 'node_modules-jquery-ui-ui-widgets-resizable.js'],
+  wmTable: [`node_modules-${SC.slice(1)}-app-ng-runtime-scripts-datatable-datatable.js`, 'node_modules-jquery-ui-ui-widgets-resizable.js'],
   wmList: ['node_modules-jquery-ui-ui-widgets-droppable.js', 'node_modules-jquery-ui-ui-widgets-sortable.js'],
   wmChart: ['node_modules-d3-dist-d3.min.js', 'node_modules-wavemaker-nvd3-build-nv.d3.min.js'],
 };
@@ -243,10 +244,10 @@ for (const c of [appComponent(appRoot), ...comps]) {
     if (/serviceType"?\s*:\s*"SecurityServiceType"/.test(body)) continue;
     if (m[1] === 'CrudVariable') {
       const cid = (body.match(/crudOperationId"?\s*:\s*"([^"]+)"/) || [])[1];
-      if (cid && !defs.crud.has(cid)) add('WARN', rel(appRoot, c.file('variables.ts')), `CRUD variable ${vname}: crudOperationId "${cid}" not found in ${ctx === '__app__' ? 'app' : ctx + '-prefab'}-servicedefs.json – the call will fail ("Metadata missing").`, 'Point it at an existing controller or add the service definitions (services-and-api-integration.md).');
+      if (cid && !defs.crud.has(cid)) add('WARN', rel(appRoot, c.file('variables.ts')), `CRUD variable ${vname}: crudOperationId "${cid}" not found in ${ctx === '__app__' ? 'app' : ctx + '-prefab'}-servicedefs.json – the call will fail ("Metadata missing").`, 'Studio only exports operations that a variable used: add them from the project source with "node wm-services.mjs --app . servicedefs --used --write" (services-from-project-source.md).');
     } else {
       const oid = (body.match(/operationId"?\s*:\s*"([^"]+)"/) || [])[1];
-      if (oid && !defs.ops.has(oid)) add('WARN', rel(appRoot, c.file('variables.ts')), `Service variable ${vname}: operationId "${oid}" not found in ${ctx === '__app__' ? 'app' : ctx + '-prefab'}-servicedefs.json – the call will fail ("Metadata missing").`, 'Point it at an existing operation or add the operation to the servicedefs file (services-and-api-integration.md).');
+      if (oid && !defs.ops.has(oid)) add('WARN', rel(appRoot, c.file('variables.ts')), `Service variable ${vname}: operationId "${oid}" not found in ${ctx === '__app__' ? 'app' : ctx + '-prefab'}-servicedefs.json – the call will fail ("Metadata missing").`, 'Studio only exports operations that a variable used: add it from the project source with "node wm-services.mjs --app . servicedefs --used --write" (services-from-project-source.md).');
     }
   }
 }

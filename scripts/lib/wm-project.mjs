@@ -116,3 +116,21 @@ export function projectProperties(appRoot) {
 }
 
 export function rel(appRoot, p) { return path.relative(appRoot, p); }
+
+/**
+ * Locates the installed WaveMaker runtime. Studio <= 11.x publishes it as "@wavemaker/app-ng-runtime",
+ * 12.x as "@wavemaker-ai/app-ng-runtime" (sibling packages variables / foundation-css / custom-widgets-m3
+ * move scope with it). Returns { scope, pkg, dir, declared, installed }.
+ */
+export function runtimeInfo(appRoot) {
+  let deps = {};
+  try { const pj = JSON.parse(fs.readFileSync(path.join(appRoot, 'package.json'), 'utf8')); deps = { ...pj.devDependencies, ...pj.dependencies }; } catch (e) { /* no package.json */ }
+  const scopes = ['@wavemaker-ai', '@wavemaker'];
+  let scope = scopes.find((s) => deps[`${s}/app-ng-runtime`]) ||
+    scopes.find((s) => fs.existsSync(path.join(appRoot, 'node_modules', s, 'app-ng-runtime'))) || '@wavemaker';
+  const pkg = `${scope}/app-ng-runtime`;
+  const dir = path.join(appRoot, 'node_modules', scope, 'app-ng-runtime');
+  let installed = null;
+  try { installed = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8')).version; } catch (e) { /* not installed */ }
+  return { scope, pkg, dir, declared: deps[pkg] || null, installed, deps };
+}
